@@ -25,7 +25,7 @@ var callSetFeature = rpc.declare({
 var callSetParams = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'set_params',
-	params: [ 'fq_rate_kbps', 'fq_target_us', 'fq_ecn', 'mcast_rate_kbps' ]
+	params: [ 'fq_rate_kbps', 'fq_target_us', 'fq_ecn', 'mcast_rate_kbps', 'direct_rx_ldpid' ]
 });
 
 var callDisableAll = rpc.declare({
@@ -36,7 +36,25 @@ var callDisableAll = rpc.declare({
 var callSelftest = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'selftest',
-	params: [ 'core', 'iter' ]
+	params: [ 'core', 'iter', 'mode' ]
+});
+
+var callGetRules = rpc.declare({
+	object: 'luci.rtl9617c-pe',
+	method: 'get_rules',
+	params: [ 'core' ]
+});
+
+var callIpsecSa = rpc.declare({
+	object: 'luci.rtl9617c-pe',
+	method: 'ipsec_sa',
+	params: [ 'core', 'cmd' ]
+});
+
+var callSrv6Rule = rpc.declare({
+	object: 'luci.rtl9617c-pe',
+	method: 'srv6_rule',
+	params: [ 'core', 'cmd' ]
 });
 
 var callGetLog = rpc.declare({
@@ -125,7 +143,9 @@ return view.extend({
 		ensureCss();
 		return Promise.all([
 			callStatus().catch(function() { return null; }),
-			callGetLog(0).catch(function() { return { log: '' }; })
+			callGetLog(0).catch(function() { return { log: '' }; }),
+			callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }),
+			callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; })
 		]);
 	},
 
@@ -152,14 +172,16 @@ return view.extend({
 		var self = this;
 		return Promise.all([
 			callStatus().catch(function() { return null; }),
-			callGetLog(self.activeLogCore).catch(function() { return { log: '' }; })
+			callGetLog(self.activeLogCore).catch(function() { return { log: '' }; }),
+			callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }),
+			callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; })
 		]).then(function(res) {
 			if (self.rootNode && res[0])
-				self.renderDashboard(res[0], res[1] ? res[1].log : '');
+				self.renderDashboard(res[0], res[1] ? res[1].log : '', [ res[2] || {}, res[3] || {} ]);
 		});
 	},
 
-	renderDashboard: function(st, logText) {
+	renderDashboard: function(st, logText, rulesByCore) {
 		var self = this;
 		var wifi = st.wireless || {};
 		var cores = st.cores || [];
@@ -276,11 +298,22 @@ return view.extend({
 							'title': _('Run 8000 rounds of FNV-1a verification on PE%d to test real compute throughput and utilization reporting').format(c.core),
 							'click': function() {
 								self.runAction(
-									callSelftest(c.core, 8000),
+									callSelftest(c.core, 8000, 'crc'),
 									_('PE%d MIPS-I self-test passed (CRC verified).').format(c.core)
 								);
 							}
-						}, _('Self-Test'))
+						}, _('Self-Test')),
+						E('button', {
+							'class': 'cbi-button cbi-button-neutral rp-btn-sm',
+							'disabled': isRun ? null : 'disabled',
+							'title': _('Verify ATU[7] 0x90500000 HW Crypto DMA from PE%d using NIST AES-128-GCM KAT').format(c.core),
+							'click': function() {
+								self.runAction(
+									callSelftest(c.core, 0, 'crypto'),
+									_('PE%d HW Crypto AES-128-GCM KAT passed (rev 0x20200104).').format(c.core)
+								);
+							}
+						}, _('Crypto KAT'))
 					])
 				]),
 				E('div', { 'style': 'display:flex;align-items:baseline;justify-content:space-between;gap:10px' }, [
@@ -297,6 +330,8 @@ return view.extend({
 					E('div', {}, _('Watchdog Heartbeat: %s').format(String(c.heartbeat || 0))),
 					E('div', {}, [ _('Feature Mask:'), ' ', E('span', { 'class': 'rp-mono' }, '0x' + (Number(c.feature_mask) || 0).toString(16)) ]),
 					E('div', {}, _('DMA VP: %s').format(c.dma_vp_ready ? _('VP%s Ready').format(String(c.dma_vp_id)) : _('Unbound'))),
+					E('div', {}, _('L3QM Direct-RX: %s').format(c.rx_ready ? _('Ready · Recycled %s').format(fmtCount(c.direct_rx_recycled)) : _('Off'))),
+					E('div', {}, _('HW Crypto: %s').format(c.crypto_armed ? _('Armed (%s · Ops %s / Err %s)').format(c.crypto_rev || '0x0', fmtCount(c.crypto_ops), fmtCount(c.crypto_errs)) : _('ARM-Owned'))),
 					E('div', {}, _('Enqueue / Bypass: %s / %s').format(fmtCount(c.dp_enq), fmtCount(c.dp_bypass)))
 				])
 			]);
@@ -391,7 +426,26 @@ return view.extend({
 			])
 		]);
 
-		/* 5. Live PE ring log viewer */
+		/* 5. Live PE IPsec SA & SRv6 Policy Table readback */
+		var ruleLines = [];
+		(rulesByCore || []).forEach(function(rc, idx) {
+			((rc && rc.ipsec_sas) || []).forEach(function(line) {
+				ruleLines.push('PE' + idx + ' IPsec: ' + line);
+			});
+			((rc && rc.srv6_rules) || []).forEach(function(line) {
+				ruleLines.push('PE' + idx + ' SRv6:  ' + line);
+			});
+		});
+		var rulesCard = E('div', { 'class': 'rp-card' }, [
+			E('div', { 'class': 'rp-card-head' }, [
+				E('h3', _('Active PE Hardware IPsec SA & SRv6 Policies')),
+				badge(_('%d entries').format(ruleLines.length), ruleLines.length ? 'good' : '')
+			]),
+			E('pre', { 'class': 'rp-log rp-mono', 'style': 'max-height:160px' },
+				ruleLines.length ? ruleLines.join('\n') : _('(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})'))
+		]);
+
+		/* 6. Live PE ring log viewer */
 		var logCard = E('div', { 'class': 'rp-card' }, [
 			E('div', { 'class': 'rp-card-head' }, [
 				E('h3', _('PE Bare-Metal Runtime Log (Live Ring Buffer)')),
@@ -416,13 +470,14 @@ return view.extend({
 				E('div', {}, [
 					E('div', { 'class': 'rp-eyebrow' }, 'RTL9617C TAURUS COPROCESSOR'),
 					E('h2', {}, _('PE Coprocessor Dashboard')),
-					E('div', { 'class': 'rp-note' }, _('Monitor PE0/PE1 real-time clocks, DMA VP hardware direct queues, and AQM drop/ECN counters with live core migration and power-saving clock gating.'))
+					E('div', { 'class': 'rp-note' }, _('Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating.'))
 				])
 			]),
 			summaryGrid,
 			modeCard,
 			E('div', { 'class': 'rp-grid' }, coreCards),
 			featCard,
+			rulesCard,
 			logCard
 		]);
 	},
@@ -445,37 +500,94 @@ return view.extend({
 			'class': 'cbi-input-text rp-param-input',
 			'value': String(p.mcast_rate_kbps != null ? p.mcast_rate_kbps : 0)
 		});
+		var inpDirectLdpid = E('input', {
+			'type': 'number', 'min': '0', 'max': '63', 'step': '1',
+			'class': 'cbi-input-text rp-param-input',
+			'value': String(p.direct_rx_ldpid != null ? p.direct_rx_ldpid : 25)
+		});
 		var inpEcn = E('input', {
 			'type': 'checkbox',
 			'checked': (p.fq_ecn === undefined || p.fq_ecn) ? 'checked' : null
 		});
 
-		return E('div', { 'class': 'rp-card' }, [
-			E('div', { 'class': 'rp-card-head' }, [
-				E('h3', _('PE FQ-CoDel & Multicast Data-Plane Parameters (1ns PTP Hardware Timer)')),
-				E('button', {
-					'type': 'button',
-					'class': 'cbi-button cbi-button-apply',
-					'click': function() {
-						var rq = parseInt(inpFqRate.value, 10) || 0;
-						var tq = parseInt(inpFqTarget.value, 10) || 5000;
-						var mq = parseInt(inpMcastRate.value, 10) || 0;
-						var ecn = inpEcn.checked ? 1 : 0;
-						self.runAction(
-							callSetParams(rq, tq, ecn, mq),
-							_('Applied PE data-plane queue & shaping parameters (FQ Shaping=%d kbps, ECN=%d).').format(rq, ecn)
-						);
-					}
-				}, _('Save & Apply Live'))
+		var selRuleCore = E('select', { 'class': 'rp-sel' }, [
+			E('option', { 'value': '0' }, 'PE0 (LDPID 0x14)'),
+			E('option', { 'value': '1' }, 'PE1 (LDPID 0x15)')
+		]);
+		var selRuleType = E('select', { 'class': 'rp-sel' }, [
+			E('option', { 'value': 'ipsec' }, _('IPsec ESP SA')),
+			E('option', { 'value': 'srv6' }, _('SRv6 Policy'))
+		]);
+		var inpRuleCmd = E('input', {
+			'type': 'text',
+			'class': 'cbi-input-text',
+			'style': 'flex:1;min-width:260px',
+			'placeholder': 'add 0 enc gcm 12345678 10.0.0.1 10.0.0.2 25 00112233445566778899aabbccddeeff aabbccdd'
+		});
+
+		return E('div', {}, [
+			E('div', { 'class': 'rp-card' }, [
+				E('div', { 'class': 'rp-card-head' }, [
+					E('h3', _('PE Data-Plane & Direct-RX Parameters (1ns PTP Hardware Timer)')),
+					E('button', {
+						'type': 'button',
+						'class': 'cbi-button cbi-button-apply',
+						'click': function() {
+							var rq = parseInt(inpFqRate.value, 10) || 0;
+							var tq = parseInt(inpFqTarget.value, 10) || 5000;
+							var mq = parseInt(inpMcastRate.value, 10) || 0;
+							var dl = parseInt(inpDirectLdpid.value, 10);
+							if (isNaN(dl) || dl < 0 || dl > 63) dl = 25;
+							var ecn = inpEcn.checked ? 1 : 0;
+							self.runAction(
+								callSetParams(rq, tq, ecn, mq, dl),
+								_('Applied PE parameters (FQ=%d kbps, ECN=%d, Direct-RX LDPID=%d).').format(rq, ecn, dl)
+							);
+						}
+					}, _('Save & Apply Live'))
+				]),
+				E('div', { 'class': 'rp-param-grid' }, [
+					E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('FQ-CoDel Shaping Rate (kbps, 0=unlimited)')), inpFqRate ]),
+					E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('CoDel Target Delay (us)')), inpFqTarget ]),
+					E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('Multicast Pacing Rate (kbps, 0=unlimited)')), inpMcastRate ]),
+					E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('Direct-RX Egress LDPID (25=L3FE, 6=LAN1, 7=PON)')), inpDirectLdpid ]),
+					E('label', { 'class': 'rp-param-check' }, [ inpEcn, E('span', {}, _('Enable ECN CE Marking')) ])
+				]),
+				E('div', { 'class': 'rp-note', 'style': 'margin-top:8px' },
+					_('Tip: Direct-RX LDPID 25 (0x19) re-injects packets cleanly into L3FE for hardware routing; use L3 CLS TCAM redirect (ldpid=pe0/pe1) to steer specific flows into PE0/PE1 zero-CPU rings.'))
 			]),
-			E('div', { 'class': 'rp-param-grid' }, [
-				E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('FQ-CoDel Shaping Rate (kbps, 0=unlimited)')), inpFqRate ]),
-				E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('CoDel Target Delay (us)')), inpFqTarget ]),
-				E('label', { 'class': 'rp-param-field' }, [ E('span', {}, _('Multicast Pacing Rate (kbps, 0=unlimited)')), inpMcastRate ]),
-				E('label', { 'class': 'rp-param-check' }, [ inpEcn, E('span', {}, _('Enable ECN CE Marking')) ])
-			]),
-			E('div', { 'class': 'rp-note', 'style': 'margin-top:8px' },
-				_('Tip: If your actual GPON/EPON uplink is around 250 Mbps and proxied uploads trigger upstream bufferbloat, set the FQ-CoDel shaping rate slightly below measured capacity (e.g. 235000 kbps) so the bottleneck queue stays inside PE CoDel. Set to 0 for 64-flow fair queueing and lossless pass-through.'))
+			E('div', { 'class': 'rp-card' }, [
+				E('div', { 'class': 'rp-card-head' }, [
+					E('h3', _('Program PE IPsec ESP SA / SRv6 Policy')),
+					E('div', { 'class': 'rp-actions' }, [
+						E('button', {
+							'type': 'button',
+							'class': 'cbi-button cbi-button-apply rp-btn-sm',
+							'click': function() {
+								var core = parseInt(selRuleCore.value, 10) || 0;
+								var cmd = (inpRuleCmd.value || '').trim();
+								if (!cmd) return;
+								var fn = selRuleType.value === 'srv6' ? callSrv6Rule : callIpsecSa;
+								self.runAction(fn(core, cmd), _('Applied PE%d hardware rule.').format(core));
+							}
+						}, _('Apply Command')),
+						E('button', {
+							'type': 'button',
+							'class': 'cbi-button cbi-button-remove rp-btn-sm',
+							'click': function() {
+								var core = parseInt(selRuleCore.value, 10) || 0;
+								var fn = selRuleType.value === 'srv6' ? callSrv6Rule : callIpsecSa;
+								self.runAction(fn(core, 'flush'), _('Flushed PE%d rules.').format(core));
+							}
+						}, _('Flush Table'))
+					])
+				]),
+				E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:8px;align-items:center' }, [
+					selRuleCore, selRuleType, inpRuleCmd
+				]),
+				E('div', { 'class': 'rp-note', 'style': 'margin-top:8px' },
+					_('IPsec syntax: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]'))
+			])
 		]);
 	},
 
@@ -483,12 +595,13 @@ return view.extend({
 		var self = this;
 		var st = data && data[0];
 		var logText = data && data[1] ? data[1].log : '';
+		var rulesByCore = [ (data && data[2]) || {}, (data && data[3]) || {} ];
 
 		self.dynNode = E('div');
 		self.paramNode = st ? self.buildParamCard(st) : E('div');
 		self.rootNode = E('div', { 'class': 'rtlpe' }, [ self.dynNode, self.paramNode ]);
 		if (st) {
-			self.renderDashboard(st, logText);
+			self.renderDashboard(st, logText, rulesByCore);
 		} else {
 			dom.content(self.dynNode, E('div', { 'class': 'rp-card' }, [
 				E('h3', {}, _('Unable to connect to luci.rtl9617c-pe service')),

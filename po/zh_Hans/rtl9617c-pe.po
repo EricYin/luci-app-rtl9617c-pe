@@ -297,3 +297,96 @@ msgstr "检测到无线 (%s) · 未装 WFO 固件"
 
 msgid "Wireless ready (%s) · WFO supported"
 msgstr "无线就绪 (%s) · 支持 WFO"
+
+msgid "%d entries"
+msgstr "共 %d 条策略"
+
+msgid "(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})"
+msgstr "（当前尚未下发 PE IPsec SA 或 SRv6 策略，可在下方配置或写入 /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule}）"
+
+msgid "ARM-Owned"
+msgstr "归属 ARM 内核"
+
+msgid "Active PE Hardware IPsec SA & SRv6 Policies"
+msgstr "PE 硬件 IPsec SA 与 SRv6 策略表"
+
+msgid "Applied PE parameters (FQ=%d kbps, ECN=%d, Direct-RX LDPID=%d)."
+msgstr "已应用 PE 参数（FQ 整形=%d kbps, ECN=%d, 直通 RX LDPID=%d）。"
+
+msgid "Applied PE%d hardware rule."
+msgstr "已下发 PE%d 硬件规则。"
+
+msgid "Apply Command"
+msgstr "下发指令"
+
+msgid "Armed (%s · Ops %s / Err %s)"
+msgstr "已接管 (%s · 运算 %s / 错误 %s)"
+
+msgid "Crypto KAT"
+msgstr "密码引擎自检"
+
+msgid "Direct ASIC RX Ring (L3QM EPP_FIFO 4/5)"
+msgstr "ASIC 硬件直通收包环路 (L3QM EPP_FIFO 4/5)"
+
+msgid "Direct-RX Egress LDPID (25=L3FE, 6=LAN1, 7=PON)"
+msgstr "直通 RX 出口 LDPID（25=回注 L3FE, 6=LAN1, 7=PON）"
+
+msgid "Flush Table"
+msgstr "清空表项"
+
+msgid "Flushed PE%d rules."
+msgstr "已清空 PE%d 规则表。"
+
+msgid "HW Crypto: %s"
+msgstr "硬件密码核: %s"
+
+msgid "Hardware IPsec ESP Offload (PE + 0x90500000)"
+msgstr "PE 硬件 IPsec ESP 卸载 (0x90500000)"
+
+msgid "Hardware SRv6 (End / H.Encaps / End.DX)"
+msgstr "PE 硬件 SRv6 分段路由 (End / 封装 / 解封)"
+
+msgid "Hardware zero-copy RX-to-TX inner loop (L3FE -> L3QM EPP_FIFO 4/5 -> PE0/PE1 -> DMA LSO VP) bypassing Cortex-A55 completely"
+msgstr "打通 L3FE -> L3QM EPP_FIFO 4/5 -> PE0/PE1 -> DMA LSO VP 硬件零拷贝内环，完全绕过 Cortex-A55"
+
+msgid "IPsec ESP SA"
+msgstr "IPsec ESP 安全联盟 (SA)"
+
+msgid "IPsec syntax: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
+msgstr "IPsec 语法: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 语法: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
+
+msgid "L3QM Direct-RX: %s"
+msgstr "L3QM 直通收包: %s"
+
+msgid "Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating."
+msgstr "监控 PE0 / PE1 实时主频、L3QM 直通收包环路、ATU[7] 密码引擎独占接管、DMA VP 队列及 AQM 计数，支持热迁移与空闲关钟。"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "PE Data-Plane & Direct-RX Parameters (1ns PTP Hardware Timer)"
+msgstr "PE 数据面与直通 RX 环路参数（1ns PTP 硬件定时）"
+
+msgid "PE%d HW Crypto AES-128-GCM KAT passed (rev 0x20200104)."
+msgstr "PE%d 硬件密码核 AES-128-GCM KAT 自检通过 (rev 0x20200104)。"
+
+msgid "Program PE IPsec ESP SA / SRv6 Policy"
+msgstr "下发 PE IPsec ESP SA / SRv6 策略"
+
+msgid "Ready · Recycled %s"
+msgstr "就绪 · 已回收 %s"
+
+msgid "SRv6 Policy"
+msgstr "SRv6 分段路由策略"
+
+msgid "Tip: Direct-RX LDPID 25 (0x19) re-injects packets cleanly into L3FE for hardware routing; use L3 CLS TCAM redirect (ldpid=pe0/pe1) to steer specific flows into PE0/PE1 zero-CPU rings."
+msgstr "提示：直通 RX 默认 LDPID 25 (0x19) 将报文无损回注至 L3FE 进行硬件路由；配合 L3 CLS TCAM 的 redirect ldpid=pe0/pe1 即可将指定流牵引至 PE0/PE1 零 CPU 环路。"
+
+msgid "Verify ATU[7] 0x90500000 HW Crypto DMA from PE%d using NIST AES-128-GCM KAT"
+msgstr "通过 PE%d 的 ATU[7] 窗口调用 0x90500000 硬件密码 DMA 执行 NIST AES-128-GCM 标准向量自检"
+
+msgid "Zero-CPU IPsec ESP (AES-GCM-16 / AES-CBC) via L3QM Direct-RX (LDPID 0x14/0x15), exclusive ATU[7] 0x90500000 Crypto DMA, and DMA LSO VP TX"
+msgstr "经 L3QM 直通收包 (LDPID 0x14/0x15) + ATU[7] 独占 0x90500000 硬件密码 DMA + DMA LSO VP 实现零 ARM 占用 IPsec ESP (AES-GCM-16 / AES-CBC)"
+
+msgid "Zero-CPU IPv6 Segment Routing (End SL-decrement, H.Encaps SRH push, End.DX decap) via L3QM Direct-RX and DMA LSO VP direct TX"
+msgstr "经 L3QM 直通收包与 DMA LSO VP 硬件直发实现零 CPU 占用 IPv6 分段路由（End 指针递减、H.Encaps 压入 SRH、End.DX 解封装）"
