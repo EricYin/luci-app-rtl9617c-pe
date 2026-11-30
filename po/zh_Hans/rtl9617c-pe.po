@@ -390,3 +390,124 @@ msgstr "经 L3QM 直通收包 (LDPID 0x14/0x15) + ATU[7] 独占 0x90500000 硬�
 
 msgid "Zero-CPU IPv6 Segment Routing (End SL-decrement, H.Encaps SRH push, End.DX decap) via L3QM Direct-RX and DMA LSO VP direct TX"
 msgstr "经 L3QM 直通收包与 DMA LSO VP 硬件直发实现零 CPU 占用 IPv6 分段路由（End 指针递减、H.Encaps 压入 SRH、End.DX 解封装）"
+
+
+msgid "%d / %d active"
+msgstr "已激活 %d / %d"
+
+msgid "%d peers · %d faults"
+msgstr "%d 终端 · %d 故障"
+
+msgid "Active Peers / Faults: %s / %s"
+msgstr "活跃终端 / 故障: %s / %s"
+
+msgid "Active WFO radios (PE0 handles Wi-Fi RX/uplink, PE1 handles Wi-Fi TX/downlink)"
+msgstr "已激活无线 WFO 射频数（PE0 负责上行收包，PE1 负责下行发包）"
+
+msgid "Air Captured: %s"
+msgstr "空口捕获帧: %s"
+
+msgid "Attached Radios: %d (%s)"
+msgstr "挂载射频: %d 个 (%s)"
+
+msgid "Busy %s"
+msgstr "忙等待 %s"
+
+msgid "Detached"
+msgstr "未挂载"
+
+msgid "Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead)."
+msgstr "双 PE 无线硬件卸载已激活（PE0 负责上行收包/解聚，PE1 负责下行发包/A-MSDU 聚合，零 ARM 参与转发）。"
+
+msgid "Fail %s"
+msgstr "失败 %s"
+
+msgid "HW MPDU / A-MSDU: %s / %s"
+msgstr "硬件 MPDU / A-MSDU: %s / %s"
+
+msgid "HW Uplink Fwd: %s"
+msgstr "硬件直推上行: %s"
+
+msgid "Interface / HW Path"
+msgstr "接口 / 硬件通道"
+
+msgid "Kernel WFO Ready"
+msgstr "内核 WFO 就绪"
+
+msgid "Locked by WFO"
+msgstr "WFO 独占锁定"
+
+msgid "Managed by kernel Wi-Fi WFO (pe-radio.bin)"
+msgstr "当前由内核 Wi-Fi WFO (pe-radio.bin) 独占管理"
+
+msgid "Monitor PE0/PE1 real-time clocks and kernel Dual-PE Wi-Fi Hardware Offload (WFO) telemetry across active radios."
+msgstr "实时监控 PE0 / PE1 核心主频与内核双 PE 无线硬件卸载（WFO）各射频运行遥测。"
+
+msgid "NI + UL Armed"
+msgstr "NI + 上行已武装"
+
+msgid "NI Busy / Faults: %s / %s"
+msgstr "NI 忙等待 / 故障: %s / %s"
+
+msgid "NI Sent / Reclaimed: %s / %s"
+msgstr "NI 发包 / 回收: %s / %s"
+
+msgid "PE0 Uplink WFO"
+msgstr "PE0 上行卸载"
+
+msgid "PE0/PE1 are actively managed by kernel Wi-Fi WFO (pe-radio.bin)"
+msgstr "PE0/PE1 正由内核 Wi-Fi WFO (pe-radio.bin) 独占运行"
+
+msgid "PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links."
+msgstr "当前 PE0/PE1 已由内核 rtw89 + pe-radio.bin 无线硬件卸载（WFO）引擎独占接管；为避免中断无线链路，有线数据面卸载与关钟按钮已自动互斥锁定。"
+
+msgid "PE1 Downlink WFO"
+msgstr "PE1 下行卸载"
+
+msgid "PE Kernel WFO Telemetry (Live Snapshot)"
+msgstr "PE 内核 WFO 实时遥测快照"
+
+msgid "Partial"
+msgstr "部分就绪"
+
+msgid "Peers / Faults"
+msgstr "终端 / 故障"
+
+msgid "Radio / Driver"
+msgstr "射频 / 驱动"
+
+msgid "TX Drops / Failures: %s / %s"
+msgstr "发包丢弃 / 失败: %s / %s"
+
+msgid "Uplink A-MSDU: %s"
+msgstr "上行 A-MSDU 解聚: %s"
+
+msgid "WFO Active"
+msgstr "WFO 运行中"
+
+msgid "WFO Exclusive"
+msgstr "WFO 独占"
+
+msgid "WFO Firmware:"
+msgstr "WFO 固件:"
+
+msgid "WFO Running"
+msgstr "WFO 运行中"
+
+msgid "Wi-Fi Hardware Offload Radios (Dual-PE WFO)"
+msgstr "Wi-Fi 硬件卸载射频状态（双 PE WFO）"
+
+msgid "Wi-Fi RX / Uplink WFO (802.11 → NI VP)"
+msgstr "Wi-Fi 上行 RX WFO (802.11 → NI VP)"
+
+msgid "Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)"
+msgstr "Wi-Fi 下行 TX WFO (NI EPP → A-MSDU)"
+
+msgid "Wireless WFO active (%s) · %s"
+msgstr "无线 WFO 运行中 (%s) · %s"
+
+msgid "Wireless ready (%s) · WFO firmware installed (%s)"
+msgstr "无线就绪 (%s) · 已装 WFO 固件 (%s)"
+
+msgid "frames"
+msgstr "帧"

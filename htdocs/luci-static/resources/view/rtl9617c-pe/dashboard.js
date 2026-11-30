@@ -186,32 +186,53 @@ return view.extend({
 		var wifi = st.wireless || {};
 		var cores = st.cores || [];
 		var features = st.features || [];
+		var radios = wifi.radios || [];
+		var wfoLocked = !!(st.wfo_locked || wifi.wfo_kernel_managed);
+		var wfoActive = !!wifi.wfo_active;
 
 		var activeFeatures = features.filter(function(f) { return f.enabled; });
 		var anyRunning = cores.some(function(c) { return c.state === 'running'; });
 
 		/* 1. Top hardware KPI summary */
-		var wifiText, wifiTone;
-		if (wifi.wfo_available) {
-			wifiText = _('Wireless ready (%s) · WFO supported').format((wifi.phys || []).join(', '));
+		var wifiText, wifiTone, wifiBadge, wifiSub;
+		if (wfoActive) {
+			wifiText = _('Wireless WFO active (%s) · %s').format((wifi.phys || []).join(', '), wifi.wfo_fw || 'rtl9617c/pe-radio.bin');
 			wifiTone = 'good';
+			wifiBadge = _('WFO Active');
+			wifiSub = _('Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead).');
+		} else if (wifi.wfo_available) {
+			wifiText = _('Wireless ready (%s) · WFO firmware installed (%s)').format((wifi.phys || []).join(', '), wifi.wfo_fw || 'rtl9617c/pe-radio.bin');
+			wifiTone = 'good';
+			wifiBadge = _('Available');
+			wifiSub = _('On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here.');
 		} else if (wifi.present) {
 			wifiText = _('Wireless detected (%s) · WFO firmware not installed').format((wifi.phys || []).join(', '));
 			wifiTone = 'warn';
+			wifiBadge = _('Unavailable');
+			wifiSub = _('On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here.');
 		} else {
 			wifiText = _('No wireless NIC on this device (wired data-plane offload only)');
 			wifiTone = '';
+			wifiBadge = _('Unavailable');
+			wifiSub = _('On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here.');
 		}
 
 		var modeLabel = st.mode === 'wifi_wfo'
 			? _('Wi-Fi Hardware Offload')
 			: (st.mode === 'off' ? _('All Off (Power Saving)') : _('General Wired Data-Plane Offload'));
 
+		var modeKpi = wfoActive
+			? String(wifi.active_radios || radios.length) + ' / ' + String(radios.length || (wifi.phys || []).length)
+			: String(activeFeatures.length) + ' / ' + String(features.length);
+		var modeSub = wfoActive
+			? _('Active WFO radios (PE0 handles Wi-Fi RX/uplink, PE1 handles Wi-Fi TX/downlink)')
+			: _('Enabled non-exclusive offload features (idle cores are clock-gated automatically)');
+
 		var summaryGrid = E('div', { 'class': 'rp-grid-3' }, [
 			E('div', { 'class': 'rp-card' }, [
 				E('div', { 'class': 'rp-card-head' }, [
 					E('h3', _('PE Core Frequency')),
-					badge(st.driver_loaded ? _('Driver Ready') : _('Driver Not Loaded'), st.driver_loaded ? 'good' : 'danger')
+					badge(wfoActive ? _('Kernel WFO Ready') : (st.driver_loaded ? _('Driver Ready') : _('Driver Not Loaded')), st.driver_loaded ? 'good' : 'danger')
 				]),
 				E('div', { 'class': 'rp-kpi' }, fmtMhz(st.pe_clk_hz)),
 				E('div', { 'class': 'rp-kpi-sub' }, _('PE AXI Bus: %s · %s').format(fmtMhz(st.peaxi_clk_hz), st.arch || 'Taroko MIPS-I'))
@@ -221,26 +242,28 @@ return view.extend({
 					E('h3', _('Current Operating Mode')),
 					badge(modeLabel, anyRunning ? 'good' : '')
 				]),
-				E('div', { 'class': 'rp-kpi' }, String(activeFeatures.length) + ' / ' + String(features.length)),
-				E('div', { 'class': 'rp-kpi-sub' }, _('Enabled non-exclusive offload features (idle cores are clock-gated automatically)'))
+				E('div', { 'class': 'rp-kpi' }, modeKpi),
+				E('div', { 'class': 'rp-kpi-sub' }, modeSub)
 			]),
 			E('div', { 'class': 'rp-card' }, [
 				E('div', { 'class': 'rp-card-head' }, [
 					E('h3', _('Wireless Offload Detection')),
-					badge(wifi.wfo_available ? _('Available') : _('Unavailable'), wifiTone)
+					badge(wifiBadge, wifiTone)
 				]),
 				E('div', { 'class': 'rp-note', 'style': 'margin-top:2px;font-size:13px;color:var(--rp-text)' }, wifiText),
-				E('div', { 'class': 'rp-note' }, _('On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here.'))
+				E('div', { 'class': 'rp-note' }, wifiSub)
 			])
 		]);
 
 		/* 2. Mode selection bar + One-click disable all */
+		var wfoLockTip = _('Managed by kernel Wi-Fi WFO (pe-radio.bin)');
 		var modeCard = E('div', { 'class': 'rp-card' }, [
 			E('div', { 'class': 'rp-card-head' }, [
 				E('h3', _('PE Role Mode & One-Click Release')),
 				E('button', {
 					'class': 'cbi-button cbi-button-remove',
-					'disabled': (!anyRunning && activeFeatures.length === 0) ? 'disabled' : null,
+					'disabled': (wfoLocked || (!anyRunning && activeFeatures.length === 0)) ? 'disabled' : null,
+					'title': wfoLocked ? wfoLockTip : null,
 					'click': function() {
 						self.runAction(callDisableAll(), _('All PE offload features disabled; PE0/PE1 have been reset and clock-gated.'));
 					}
@@ -249,12 +272,16 @@ return view.extend({
 			E('div', { 'class': 'rp-mode-bar' }, [
 				E('button', {
 					'class': 'rp-mode-btn' + (st.mode === 'off' ? ' is-active' : ''),
+					'disabled': wfoLocked ? 'disabled' : null,
+					'title': wfoLocked ? wfoLockTip : null,
 					'click': function() {
 						self.runAction(callSetMode('off'), _('Switched to power-saving off mode; PE0/PE1 clock-gated.'));
 					}
 				}, _('Power Saving (All Off)')),
 				E('button', {
 					'class': 'rp-mode-btn' + (st.mode === 'offload' ? ' is-active' : ''),
+					'disabled': wfoLocked ? 'disabled' : null,
+					'title': wfoLocked ? wfoLockTip : null,
 					'click': function() {
 						self.runAction(callSetMode('offload'), _('Switched to general wired data-plane offload mode.'));
 					}
@@ -268,14 +295,62 @@ return view.extend({
 					}
 				}, _('Hardware Wi-Fi Offload (WFO)'))
 			]),
-			E('p', { 'class': 'rp-note' },
-				_('In "General Data-Plane Offload" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict. When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat.'))
+			E('p', { 'class': 'rp-note' }, wfoLocked
+				? _('PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links.')
+				: _('In "General Data-Plane Offload" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict. When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat.'))
 		]);
 
 		/* 3. Per-core PE0 / PE1 cards */
 		var coreCards = cores.map(function(c) {
+			var isWfoCore = (c.owner === 'kernel_wfo' && c.wfo);
 			var isRun = c.state === 'running';
 			var isFault = c.state === 'fault';
+
+			if (isWfoCore) {
+				var w = c.wfo;
+				var isPe0 = (w.role === 'rx_uplink' || c.core === 0);
+				var wBadge = isFault ? badge(_('Fault Protected'), 'danger') : badge(_('WFO Running'), 'good');
+				var wKpi = isPe0
+					? fmtCount(w.ul_fwd || 0) + ' ' + _('frames')
+					: fmtCount(w.ni_rec || 0) + ' ' + _('frames');
+				var wPill = isPe0
+					? _('Wi-Fi RX / Uplink WFO (802.11 → NI VP)')
+					: _('Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)');
+				var wMeta = isPe0 ? [
+					E('div', {}, [ _('WFO Firmware:'), ' ', E('span', { 'class': 'rp-mono' }, w.firmware || 'rtl9617c/pe-radio.bin') ]),
+					E('div', {}, _('Attached Radios: %d (%s)').format(w.radios || 0, (w.vps && w.vps.length) ? w.vps.join(', ') : '--')),
+					E('div', {}, _('Air Captured: %s').format(fmtCount(w.cap || 0))),
+					E('div', {}, _('HW Uplink Fwd: %s').format(fmtCount(w.ul_fwd || 0))),
+					E('div', {}, _('Uplink A-MSDU: %s').format(fmtCount(w.ul_amsdu || 0))),
+					E('div', {}, _('NI Busy / Faults: %s / %s').format(fmtCount(w.ni_busy || 0), String(w.faults || 0)))
+				] : [
+					E('div', {}, [ _('WFO Firmware:'), ' ', E('span', { 'class': 'rp-mono' }, w.firmware || 'rtl9617c/pe-radio.bin') ]),
+					E('div', {}, _('Attached Radios: %d (%s)').format(w.radios || 0, (w.cpus && w.cpus.length) ? w.cpus.join(', ') : '--')),
+					E('div', {}, _('NI Sent / Reclaimed: %s / %s').format(fmtCount(w.ni_sent || 0), fmtCount(w.ni_rec || 0))),
+					E('div', {}, _('HW MPDU / A-MSDU: %s / %s').format(fmtCount(w.mpdu || 0), fmtCount(w.amsdu || 0))),
+					E('div', {}, _('TX Drops / Failures: %s / %s').format(fmtCount(w.drop || 0), fmtCount(w.ni_fail || 0))),
+					E('div', {}, _('Active Peers / Faults: %s / %s').format(String(w.peers || 0), String(w.faults || 0)))
+				];
+
+				return E('div', { 'class': 'rp-card' }, [
+					E('div', { 'class': 'rp-card-head' }, [
+						E('h3', _('PE%d Coprocessor').format(c.core)),
+						E('div', { 'class': 'rp-actions' }, [ wBadge ])
+					]),
+					E('div', { 'style': 'display:flex;align-items:baseline;justify-content:space-between;gap:10px' }, [
+						E('div', { 'class': 'rp-kpi' }, wKpi),
+						E('div', { 'class': 'rp-kpi-sub' }, fmtMhz(c.pe_clk_hz || st.pe_clk_hz))
+					]),
+					E('div', { 'class': isFault ? 'rp-meter is-danger' : 'rp-meter is-good' }, [
+						E('span', { 'style': 'width:100%' })
+					]),
+					E('div', { 'style': 'margin-top:6px;min-height:26px' }, [
+						E('span', { 'class': 'rp-pill' }, wPill)
+					]),
+					E('div', { 'class': 'rp-meta-row' }, wMeta)
+				]);
+			}
+
 			var stBadge = isRun
 				? badge(_('Running'), 'good')
 				: (isFault ? badge(_('Fault Protected'), 'danger') : badge(c.clk_gated ? _('Clock-Gated') : _('Stopped'), ''));
@@ -337,11 +412,62 @@ return view.extend({
 			]);
 		});
 
+		/* 3b. Live Wi-Fi WFO radio table when radios are attached */
+		var wfoRadioCard = null;
+		if (radios.length > 0) {
+			var radioRows = radios.map(function(r) {
+				var rOk = r.attached && r.running && !r.faults;
+				var rBadge = r.faults
+					? badge(_('Fault Protected'), 'danger')
+					: (rOk ? badge(_('WFO Running'), 'good') : badge(_('Detached'), 'warn'));
+				var hwPath = 'Slot ' + r.slot + ' · CPU' + r.cpu + ' · EQ' + r.eq + ' · VP' + r.vp;
+				var dlInfo = fmtCount(r.pe1_ni_rec || 0) + ' · A-MSDU ' + fmtCount(r.pe1_amsdu || 0) + ' · ' + _('Fail %s').format(String(r.pe1_ni_fail || 0));
+				var ulInfo = fmtCount(r.pe0_ul_fwd || 0) + ' · A-MSDU ' + fmtCount(r.pe0_ul_amsdu || 0) + ' · ' + _('Busy %s').format(fmtCount(r.pe0_ni_busy || 0));
+				return E('tr', {}, [
+					E('td', {}, [
+						E('strong', {}, r.phy),
+						E('div', { 'class': 'rp-note rp-mono', 'style': 'margin-top:2px' }, r.driver || 'rtw89')
+					]),
+					E('td', {}, [
+						E('div', { 'class': 'rp-mono' }, r.route_dev || '--'),
+						E('div', { 'class': 'rp-note rp-mono', 'style': 'margin-top:2px' }, hwPath)
+					]),
+					E('td', {}, [
+						rBadge,
+						E('div', { 'class': 'rp-note', 'style': 'margin-top:2px' }, (r.ni_active && r.uplink_armed) ? _('NI + UL Armed') : _('Partial'))
+					]),
+					E('td', { 'class': 'rp-mono' }, dlInfo),
+					E('td', { 'class': 'rp-mono' }, ulInfo),
+					E('td', { 'class': 'rp-mono' }, _('%d peers · %d faults').format(r.peers || 0, r.faults || 0))
+				]);
+			});
+			wfoRadioCard = E('div', { 'class': 'rp-card' }, [
+				E('div', { 'class': 'rp-card-head' }, [
+					E('h3', _('Wi-Fi Hardware Offload Radios (Dual-PE WFO)')),
+					badge(_('%d / %d active').format(wifi.active_radios || 0, radios.length), wifi.active_radios ? 'good' : 'warn')
+				]),
+				E('div', { 'class': 'rp-table-wrap' }, [
+					E('table', { 'class': 'rp-table' }, [
+						E('thead', {}, E('tr', {}, [
+							E('th', {}, _('Radio / Driver')),
+							E('th', {}, _('Interface / HW Path')),
+							E('th', {}, _('Status')),
+							E('th', {}, _('PE1 Downlink WFO')),
+							E('th', {}, _('PE0 Uplink WFO')),
+							E('th', {}, _('Peers / Faults'))
+						])),
+						E('tbody', {}, radioRows)
+					])
+				])
+			]);
+		}
+
 		/* 4. Feature occupancy table */
 		var featRows = features.map(function(f) {
 			var fName = _(f.name);
 			var sel = E('select', {
 				'class': 'rp-sel',
+				'disabled': wfoLocked ? 'disabled' : null,
 				'change': function(ev) {
 					var newPe = parseInt(ev.target.value, 10);
 					self.runAction(
@@ -355,7 +481,9 @@ return view.extend({
 			]);
 
 			var stCell;
-			if (f.active && f.hw_bound)
+			if (wfoLocked)
+				stCell = badge(_('Locked by WFO'), '');
+			else if (f.active && f.hw_bound)
 				stCell = badge(_('Hardware Direct'), 'good');
 			else if (f.active && !f.hw_bound)
 				stCell = badge(_('Framework Placeholder'), 'warn');
@@ -385,6 +513,7 @@ return view.extend({
 				E('td', {}, f.enabled
 					? E('button', {
 						'class': 'cbi-button cbi-button-remove rp-btn-sm',
+						'disabled': wfoLocked ? 'disabled' : null,
 						'click': function() {
 							self.runAction(
 								callSetFeature(f.id, false, f.pe),
@@ -394,7 +523,8 @@ return view.extend({
 					}, _('Disable'))
 					: E('button', {
 						'class': 'cbi-button cbi-button-positive rp-btn-sm',
-						'disabled': st.driver_loaded ? null : 'disabled',
+						'disabled': (wfoLocked || !st.driver_loaded) ? 'disabled' : null,
+						'title': wfoLocked ? wfoLockTip : null,
 						'click': function() {
 							self.runAction(
 								callSetFeature(f.id, true, f.pe),
@@ -408,7 +538,7 @@ return view.extend({
 		var featCard = E('div', { 'class': 'rp-card' }, [
 			E('div', { 'class': 'rp-card-head' }, [
 				E('h3', _('PE Feature Allocation (One-Click Disable & Live Core Migration)')),
-				badge(_('%d active').format(activeFeatures.length), activeFeatures.length ? 'good' : '')
+				badge(wfoLocked ? _('WFO Exclusive') : _('%d active').format(activeFeatures.length), activeFeatures.length ? 'good' : '')
 			]),
 			E('div', { 'class': 'rp-table-wrap' }, [
 				E('table', { 'class': 'rp-table' }, [
@@ -426,29 +556,32 @@ return view.extend({
 			])
 		]);
 
-		/* 5. Live PE IPsec SA & SRv6 Policy Table readback */
-		var ruleLines = [];
-		(rulesByCore || []).forEach(function(rc, idx) {
-			((rc && rc.ipsec_sas) || []).forEach(function(line) {
-				ruleLines.push('PE' + idx + ' IPsec: ' + line);
+		/* 5. Live PE IPsec SA & SRv6 Policy Table readback (wired offload mode only) */
+		var rulesCard = null;
+		if (!wfoLocked) {
+			var ruleLines = [];
+			(rulesByCore || []).forEach(function(rc, idx) {
+				((rc && rc.ipsec_sas) || []).forEach(function(line) {
+					ruleLines.push('PE' + idx + ' IPsec: ' + line);
+				});
+				((rc && rc.srv6_rules) || []).forEach(function(line) {
+					ruleLines.push('PE' + idx + ' SRv6:  ' + line);
+				});
 			});
-			((rc && rc.srv6_rules) || []).forEach(function(line) {
-				ruleLines.push('PE' + idx + ' SRv6:  ' + line);
-			});
-		});
-		var rulesCard = E('div', { 'class': 'rp-card' }, [
-			E('div', { 'class': 'rp-card-head' }, [
-				E('h3', _('Active PE Hardware IPsec SA & SRv6 Policies')),
-				badge(_('%d entries').format(ruleLines.length), ruleLines.length ? 'good' : '')
-			]),
-			E('pre', { 'class': 'rp-log rp-mono', 'style': 'max-height:160px' },
-				ruleLines.length ? ruleLines.join('\n') : _('(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})'))
-		]);
+			rulesCard = E('div', { 'class': 'rp-card' }, [
+				E('div', { 'class': 'rp-card-head' }, [
+					E('h3', _('Active PE Hardware IPsec SA & SRv6 Policies')),
+					badge(_('%d entries').format(ruleLines.length), ruleLines.length ? 'good' : '')
+				]),
+				E('pre', { 'class': 'rp-log rp-mono', 'style': 'max-height:160px' },
+					ruleLines.length ? ruleLines.join('\n') : _('(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})'))
+			]);
+		}
 
-		/* 6. Live PE ring log viewer */
+		/* 6. Live PE ring log / WFO telemetry viewer */
 		var logCard = E('div', { 'class': 'rp-card' }, [
 			E('div', { 'class': 'rp-card-head' }, [
-				E('h3', _('PE Bare-Metal Runtime Log (Live Ring Buffer)')),
+				E('h3', wfoLocked ? _('PE Kernel WFO Telemetry (Live Snapshot)') : _('PE Bare-Metal Runtime Log (Live Ring Buffer)')),
 				E('div', { 'class': 'rp-log-tabs' }, [
 					E('button', {
 						'type': 'button',
@@ -465,21 +598,27 @@ return view.extend({
 			E('pre', { 'class': 'rp-log rp-mono' }, logText && logText.length ? logText : _('(No log output from this core yet)'))
 		]);
 
+		if (self.paramNode)
+			self.paramNode.style.display = wfoLocked ? 'none' : '';
+
 		dom.content(self.dynNode || self.rootNode, [
 			E('div', { 'class': 'rp-header' }, [
 				E('div', {}, [
 					E('div', { 'class': 'rp-eyebrow' }, 'RTL9617C TAURUS COPROCESSOR'),
 					E('h2', {}, _('PE Coprocessor Dashboard')),
-					E('div', { 'class': 'rp-note' }, _('Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating.'))
+					E('div', { 'class': 'rp-note' }, wfoLocked
+						? _('Monitor PE0/PE1 real-time clocks and kernel Dual-PE Wi-Fi Hardware Offload (WFO) telemetry across active radios.')
+						: _('Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating.'))
 				])
 			]),
 			summaryGrid,
 			modeCard,
 			E('div', { 'class': 'rp-grid' }, coreCards),
+			wfoRadioCard,
 			featCard,
 			rulesCard,
 			logCard
-		]);
+		].filter(Boolean));
 	},
 
 	buildParamCard: function(st) {

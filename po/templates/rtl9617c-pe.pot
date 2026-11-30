@@ -292,3 +292,124 @@ msgstr ""
 
 msgid "Wireless ready (%s) · WFO supported"
 msgstr ""
+
+
+msgid "%d / %d active"
+msgstr ""
+
+msgid "%d peers · %d faults"
+msgstr ""
+
+msgid "Active Peers / Faults: %s / %s"
+msgstr ""
+
+msgid "Active WFO radios (PE0 handles Wi-Fi RX/uplink, PE1 handles Wi-Fi TX/downlink)"
+msgstr ""
+
+msgid "Air Captured: %s"
+msgstr ""
+
+msgid "Attached Radios: %d (%s)"
+msgstr ""
+
+msgid "Busy %s"
+msgstr ""
+
+msgid "Detached"
+msgstr ""
+
+msgid "Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead)."
+msgstr ""
+
+msgid "Fail %s"
+msgstr ""
+
+msgid "HW MPDU / A-MSDU: %s / %s"
+msgstr ""
+
+msgid "HW Uplink Fwd: %s"
+msgstr ""
+
+msgid "Interface / HW Path"
+msgstr ""
+
+msgid "Kernel WFO Ready"
+msgstr ""
+
+msgid "Locked by WFO"
+msgstr ""
+
+msgid "Managed by kernel Wi-Fi WFO (pe-radio.bin)"
+msgstr ""
+
+msgid "Monitor PE0/PE1 real-time clocks and kernel Dual-PE Wi-Fi Hardware Offload (WFO) telemetry across active radios."
+msgstr ""
+
+msgid "NI + UL Armed"
+msgstr ""
+
+msgid "NI Busy / Faults: %s / %s"
+msgstr ""
+
+msgid "NI Sent / Reclaimed: %s / %s"
+msgstr ""
+
+msgid "PE0 Uplink WFO"
+msgstr ""
+
+msgid "PE0/PE1 are actively managed by kernel Wi-Fi WFO (pe-radio.bin)"
+msgstr ""
+
+msgid "PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links."
+msgstr ""
+
+msgid "PE1 Downlink WFO"
+msgstr ""
+
+msgid "PE Kernel WFO Telemetry (Live Snapshot)"
+msgstr ""
+
+msgid "Partial"
+msgstr ""
+
+msgid "Peers / Faults"
+msgstr ""
+
+msgid "Radio / Driver"
+msgstr ""
+
+msgid "TX Drops / Failures: %s / %s"
+msgstr ""
+
+msgid "Uplink A-MSDU: %s"
+msgstr ""
+
+msgid "WFO Active"
+msgstr ""
+
+msgid "WFO Exclusive"
+msgstr ""
+
+msgid "WFO Firmware:"
+msgstr ""
+
+msgid "WFO Running"
+msgstr ""
+
+msgid "Wi-Fi Hardware Offload Radios (Dual-PE WFO)"
+msgstr ""
+
+msgid "Wi-Fi RX / Uplink WFO (802.11 → NI VP)"
+msgstr ""
+
+msgid "Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)"
+msgstr ""
+
+msgid "Wireless WFO active (%s) · %s"
+msgstr ""
+
+msgid "Wireless ready (%s) · WFO firmware installed (%s)"
+msgstr ""
+
+msgid "frames"
+msgstr ""
