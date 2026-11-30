@@ -238,8 +238,23 @@ html[data-argon-mode] .rtlpe .rp-tab-btn:not(.is-active):hover:not(:disabled) {
 .rtlpe .rp-tab-btn.is-active {
 	background: var(--rp-accent-fill); border-color: var(--rp-accent-line); color: var(--rp-accent-ink); font-weight: 600;
 }
+.rtlpe .rp-mode-btn.is-pending {
+	border-color: var(--rp-warn);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rp-warn) 45%, transparent);
+}
 .rtlpe .rp-mode-btn:disabled,
 .rtlpe .rp-tab-btn:disabled { opacity: .48; cursor: not-allowed; }
+.rtlpe .rp-reboot-banner {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+	gap: 10px 14px; margin-top: 12px; padding: 11px 14px;
+	border-radius: var(--v-r, 8px);
+	border: 1px solid color-mix(in srgb, var(--rp-warn) 55%, var(--rp-border));
+	background: color-mix(in srgb, var(--rp-warn) 10%, var(--rp-inset));
+}
+.rtlpe .rp-reboot-msg {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+	flex: 1 1 280px; min-width: 0; font-size: 12.5px; line-height: 1.5; color: var(--rp-text);
+}
 html[data-vt-look-theme] .rtlpe .rp-log-tabs {
 	gap: 0; padding: 0;
 	background: var(--v-seg-bg); border-radius: var(--v-r-lg);

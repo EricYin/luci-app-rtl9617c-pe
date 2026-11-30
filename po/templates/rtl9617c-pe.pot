@@ -416,3 +416,93 @@ msgstr ""
 
 msgid "Busy / Window: %s"
 msgstr ""
+
+msgid "Confirm System Reboot"
+msgstr ""
+
+msgid "Reboot now so PE0/PE1 switch to \"%s\" on boot? Network and wireless connections will briefly drop during reboot."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Rebooting…"
+msgstr ""
+
+msgid "Waiting for device..."
+msgstr ""
+
+msgid "Reboot failed: %s"
+msgstr ""
+
+msgid "Reboot Now"
+msgstr ""
+
+msgid "Wireless (%s) · WFO disabled (Host CPU Wi-Fi active)"
+msgstr ""
+
+msgid "WFO Disabled"
+msgstr ""
+
+msgid "rtl9617c-wfo is disabled in /etc/modules.conf so PE0/PE1 can run general data-plane offloads; select \"Hardware Wi-Fi Offload (WFO)\" below to re-enable after reboot."
+msgstr ""
+
+msgid "Runtime clock-gating cannot stop active WFO; select \"Power Saving (All Off)\" below to apply after reboot"
+msgstr ""
+
+msgid "Pending Reboot"
+msgstr ""
+
+msgid "Reboot required to restore Wi-Fi Hardware Offload (WFO). Current mode \"%s\" stays active until reboot."
+msgstr ""
+
+msgid "Reboot required: next boot will disable rtl9617c-wfo (Wi-Fi uses host ARM CPU) and release PE0/PE1 for \"%s\". Active WFO continues running until reboot."
+msgstr ""
+
+msgid "Cancelled pending switch; keeping \"%s\" on boot."
+msgstr ""
+
+msgid "Cancel Switch"
+msgstr ""
+
+msgid "Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot"
+msgstr ""
+
+msgid "Disable all PE wired offloads and clock-gate PE0/PE1"
+msgstr ""
+
+msgid "Saved! PE0/PE1 will release WFO and power off after reboot."
+msgstr ""
+
+msgid "Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)"
+msgstr ""
+
+msgid "Assign PE0/PE1 to general wired data-plane offload mode"
+msgstr ""
+
+msgid "Saved! PE0/PE1 will switch to General Data-Plane Offload after reboot."
+msgstr ""
+
+msgid "Wi-Fi hardware offload (WFO) is active"
+msgstr ""
+
+msgid "Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload"
+msgstr ""
+
+msgid "Saved! Wi-Fi Hardware Offload (WFO) will take effect after reboot."
+msgstr ""
+
+msgid "Wi-Fi hardware offload mode kept active on boot."
+msgstr ""
+
+msgid "PE0/PE1 are currently owned by kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO), so live wired feature toggles and clock-gating controls are locked. You can select \"General Data-Plane Offload (Shared)\" or \"Power Saving (All Off)\" above to disable rtl9617c-wfo and switch PE0/PE1 after reboot."
+msgstr ""
+
+msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict (even on wireless models once WFO is disabled via reboot). When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
+msgstr ""
+
+msgid "failed to update /etc/modules.conf"
+msgstr ""
+
+msgid "WFO firmware or driver not installed"
+msgstr ""

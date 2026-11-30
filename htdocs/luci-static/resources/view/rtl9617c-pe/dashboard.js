@@ -63,13 +63,19 @@ var callGetLog = rpc.declare({
 	params: [ 'core' ]
 });
 
+var callReboot = rpc.declare({
+	object: 'system',
+	method: 'reboot',
+	raise: true
+});
+
 function ensureCss() {
 	if (document.getElementById('rtl9617c-pe-css'))
 		return;
 	var link = document.createElement('link');
 	link.id = 'rtl9617c-pe-css';
 	link.rel = 'stylesheet';
-	link.href = L.resource('rtl9617c-pe/pe.css') + '?v=20261128b';
+	link.href = L.resource('rtl9617c-pe/pe.css') + '?v=20261201a';
 	document.head.appendChild(link);
 }
 
@@ -159,13 +165,44 @@ return view.extend({
 			if (res && res.ok === false) {
 				ui.addNotification(null, E('p', _('Operation failed: %s').format(res.error ? _(res.error) : _('Unknown error'))), 'warning');
 			} else if (okMsg) {
-				ui.addNotification(null, E('p', okMsg), 'info');
+				var msg = (typeof(okMsg) === 'function') ? okMsg(res) : okMsg;
+				if (msg)
+					ui.addNotification(null, E('p', msg), 'info');
 			}
 			return self.refreshNow();
 		}).catch(function(err) {
 			self.busyAction = false;
 			ui.addNotification(null, E('p', _('RPC error: %s').format(err && err.message ? err.message : String(err))), 'danger');
 		});
+	},
+
+	confirmReboot: function(pendingLabel) {
+		ui.showModal(_('Confirm System Reboot'), [
+			E('p', {}, _('Reboot now so PE0/PE1 switch to "%s" on boot? Network and wireless connections will briefly drop during reboot.').format(pendingLabel)),
+			E('div', { 'class': 'right' }, [
+				E('button', {
+					'type': 'button',
+					'class': 'cbi-button cbi-button-neutral',
+					'click': ui.hideModal
+				}, _('Cancel')),
+				' ',
+				E('button', {
+					'type': 'button',
+					'class': 'cbi-button cbi-button-apply important',
+					'click': function() {
+						ui.hideModal();
+						return callReboot().then(function() {
+							ui.showModal(_('Rebooting…'), [
+								E('p', { 'class': 'spinning' }, _('Waiting for device...'))
+							]);
+							ui.awaitReconnect();
+						}).catch(function(err) {
+							ui.addNotification(null, E('p', _('Reboot failed: %s').format(err && err.message ? err.message : String(err))), 'danger');
+						});
+					}
+				}, _('Reboot Now'))
+			])
+		]);
 	},
 
 	refreshNow: function() {
@@ -194,12 +231,25 @@ return view.extend({
 		var anyRunning = cores.some(function(c) { return c.state === 'running'; });
 
 		/* 1. Top hardware KPI summary */
+		function modeTitle(m) {
+			if (m === 'wifi_wfo')
+				return _('Wi-Fi Hardware Offload');
+			if (m === 'off')
+				return _('All Off (Power Saving)');
+			return _('General Wired Data-Plane Offload');
+		}
+
 		var wifiText, wifiTone, wifiBadge, wifiSub;
 		if (wfoActive) {
 			wifiText = _('Wireless WFO active (%s) · %s').format((wifi.phys || []).join(', '), wifi.wfo_fw || 'rtl9617c/pe-radio.bin');
 			wifiTone = 'good';
 			wifiBadge = _('WFO Active');
 			wifiSub = _('Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead).');
+		} else if (wifi.wfo_available && wifi.wfo_boot_enabled === false) {
+			wifiText = _('Wireless (%s) · WFO disabled (Host CPU Wi-Fi active)').format((wifi.phys || []).join(', '));
+			wifiTone = 'warn';
+			wifiBadge = _('WFO Disabled');
+			wifiSub = _('rtl9617c-wfo is disabled in /etc/modules.conf so PE0/PE1 can run general data-plane offloads; select "Hardware Wi-Fi Offload (WFO)" below to re-enable after reboot.');
 		} else if (wifi.wfo_available) {
 			wifiText = _('Wireless ready (%s) · WFO firmware installed (%s)').format((wifi.phys || []).join(', '), wifi.wfo_fw || 'rtl9617c/pe-radio.bin');
 			wifiTone = 'good';
@@ -217,9 +267,7 @@ return view.extend({
 			wifiSub = _('On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here.');
 		}
 
-		var modeLabel = st.mode === 'wifi_wfo'
-			? _('Wi-Fi Hardware Offload')
-			: (st.mode === 'off' ? _('All Off (Power Saving)') : _('General Wired Data-Plane Offload'));
+		var modeLabel = modeTitle(st.mode);
 
 		var modeKpi = wfoActive
 			? String(wifi.active_radios || radios.length) + ' / ' + String(radios.length || (wifi.phys || []).length)
@@ -257,13 +305,45 @@ return view.extend({
 
 		/* 2. Mode selection bar + One-click disable all */
 		var wfoLockTip = _('Managed by kernel Wi-Fi WFO (pe-radio.bin)');
+		var pendingMode = st.reboot_required ? st.pending_mode : null;
+		var pendingLabel = pendingMode ? modeTitle(pendingMode) : '';
+		var disableAllTip = wfoLocked
+			? _('Runtime clock-gating cannot stop active WFO; select "Power Saving (All Off)" below to apply after reboot')
+			: null;
+
+		var rebootBanner = pendingMode ? E('div', { 'class': 'rp-reboot-banner' }, [
+			E('div', { 'class': 'rp-reboot-msg' }, [
+				badge(_('Pending Reboot'), 'warn'),
+				E('span', {}, pendingMode === 'wifi_wfo'
+					? _('Reboot required to restore Wi-Fi Hardware Offload (WFO). Current mode "%s" stays active until reboot.').format(modeTitle(st.mode))
+					: _('Reboot required: next boot will disable rtl9617c-wfo (Wi-Fi uses host ARM CPU) and release PE0/PE1 for "%s". Active WFO continues running until reboot.').format(pendingLabel))
+			]),
+			E('div', { 'class': 'rp-actions' }, [
+				E('button', {
+					'type': 'button',
+					'class': 'cbi-button cbi-button-apply rp-btn-sm',
+					'click': function() { self.confirmReboot(pendingLabel); }
+				}, _('Reboot Now')),
+				E('button', {
+					'type': 'button',
+					'class': 'cbi-button cbi-button-neutral rp-btn-sm',
+					'click': function() {
+						self.runAction(
+							callSetMode(st.mode),
+							_('Cancelled pending switch; keeping "%s" on boot.').format(modeTitle(st.mode))
+						);
+					}
+				}, _('Cancel Switch'))
+			])
+		]) : null;
+
 		var modeCard = E('div', { 'class': 'rp-card' }, [
 			E('div', { 'class': 'rp-card-head' }, [
 				E('h3', _('PE Role Mode & One-Click Release')),
 				E('button', {
 					'class': 'cbi-button cbi-button-remove',
 					'disabled': (wfoLocked || (!anyRunning && activeFeatures.length === 0)) ? 'disabled' : null,
-					'title': wfoLocked ? wfoLockTip : null,
+					'title': disableAllTip,
 					'click': function() {
 						self.runAction(callDisableAll(), _('All PE offload features disabled; PE0/PE1 have been reset and clock-gated.'));
 					}
@@ -271,34 +351,53 @@ return view.extend({
 			]),
 			E('div', { 'class': 'rp-mode-bar' }, [
 				E('button', {
-					'class': 'rp-mode-btn' + (st.mode === 'off' ? ' is-active' : ''),
-					'disabled': wfoLocked ? 'disabled' : null,
-					'title': wfoLocked ? wfoLockTip : null,
+					'class': 'rp-mode-btn' + (st.mode === 'off' ? ' is-active' : '') + (pendingMode === 'off' ? ' is-pending' : ''),
+					'disabled': (!wfoLocked && !st.driver_loaded) ? 'disabled' : null,
+					'title': wfoLocked
+						? _('Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot')
+						: _('Disable all PE wired offloads and clock-gate PE0/PE1'),
 					'click': function() {
-						self.runAction(callSetMode('off'), _('Switched to power-saving off mode; PE0/PE1 clock-gated.'));
+						self.runAction(callSetMode('off'), function(res) {
+							return (res && res.reboot_required)
+								? _('Saved! PE0/PE1 will release WFO and power off after reboot.')
+								: _('Switched to power-saving off mode; PE0/PE1 clock-gated.');
+						});
 					}
-				}, _('Power Saving (All Off)')),
+				}, pendingMode === 'off' ? _('Power Saving (All Off)') + ' · ' + _('Pending Reboot') : _('Power Saving (All Off)')),
 				E('button', {
-					'class': 'rp-mode-btn' + (st.mode === 'offload' ? ' is-active' : ''),
-					'disabled': wfoLocked ? 'disabled' : null,
-					'title': wfoLocked ? wfoLockTip : null,
+					'class': 'rp-mode-btn' + (st.mode === 'offload' ? ' is-active' : '') + (pendingMode === 'offload' ? ' is-pending' : ''),
+					'disabled': (!wfoLocked && !st.driver_loaded) ? 'disabled' : null,
+					'title': wfoLocked
+						? _('Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)')
+						: _('Assign PE0/PE1 to general wired data-plane offload mode'),
 					'click': function() {
-						self.runAction(callSetMode('offload'), _('Switched to general wired data-plane offload mode.'));
+						self.runAction(callSetMode('offload'), function(res) {
+							return (res && res.reboot_required)
+								? _('Saved! PE0/PE1 will switch to General Data-Plane Offload after reboot.')
+								: _('Switched to general wired data-plane offload mode.');
+						});
 					}
-				}, _('General Data-Plane Offload (Shared)')),
+				}, pendingMode === 'offload' ? _('General Data-Plane Offload (Shared)') + ' · ' + _('Pending Reboot') : _('General Data-Plane Offload (Shared)')),
 				E('button', {
-					'class': 'rp-mode-btn' + (st.mode === 'wifi_wfo' ? ' is-active' : ''),
+					'class': 'rp-mode-btn' + (st.mode === 'wifi_wfo' ? ' is-active' : '') + (pendingMode === 'wifi_wfo' ? ' is-pending' : ''),
 					'disabled': wifi.wfo_available ? null : 'disabled',
-					'title': wifi.wfo_available ? _('Assign PE0/PE1 to hardware Wi-Fi offload') : wifiText,
+					'title': wifi.wfo_available
+						? (wfoLocked ? _('Wi-Fi hardware offload (WFO) is active') : _('Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload'))
+						: wifiText,
 					'click': function() {
-						self.runAction(callSetMode('wifi_wfo'), _('Switched to Wi-Fi hardware offload mode.'));
+						self.runAction(callSetMode('wifi_wfo'), function(res) {
+							return (res && res.reboot_required)
+								? _('Saved! Wi-Fi Hardware Offload (WFO) will take effect after reboot.')
+								: _('Wi-Fi hardware offload mode kept active on boot.');
+						});
 					}
-				}, _('Hardware Wi-Fi Offload (WFO)'))
+				}, pendingMode === 'wifi_wfo' ? _('Hardware Wi-Fi Offload (WFO)') + ' · ' + _('Pending Reboot') : _('Hardware Wi-Fi Offload (WFO)'))
 			]),
+			rebootBanner,
 			E('p', { 'class': 'rp-note' }, wfoLocked
-				? _('PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links.')
-				: _('In "General Data-Plane Offload" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict. When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat.'))
-		]);
+				? _('PE0/PE1 are currently owned by kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO), so live wired feature toggles and clock-gating controls are locked. You can select "General Data-Plane Offload (Shared)" or "Power Saving (All Off)" above to disable rtl9617c-wfo and switch PE0/PE1 after reboot.')
+				: _('In "General Data-Plane Offload" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict (even on wireless models once WFO is disabled via reboot). When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat.'))
+		].filter(Boolean));
 
 		/* 3. Per-core PE0 / PE1 cards */
 		var coreCards = cores.map(function(c) {

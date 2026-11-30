@@ -514,3 +514,93 @@ msgstr "帧"
 
 msgid "Busy / Window: %s"
 msgstr "忙时 / 采样窗: %s"
+
+msgid "Confirm System Reboot"
+msgstr "确认重启路由器"
+
+msgid "Reboot now so PE0/PE1 switch to \"%s\" on boot? Network and wireless connections will briefly drop during reboot."
+msgstr "确定立即重启路由器，并在开机时将 PE0/PE1 切换为「%s」吗？重启期间有线与无线网络将短暂中断。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Rebooting…"
+msgstr "正在重启…"
+
+msgid "Waiting for device..."
+msgstr "正在等待设备重新上线…"
+
+msgid "Reboot failed: %s"
+msgstr "重启命令执行失败: %s"
+
+msgid "Reboot Now"
+msgstr "立即重启"
+
+msgid "Wireless (%s) · WFO disabled (Host CPU Wi-Fi active)"
+msgstr "检测到无线 (%s) · WFO 已停用（Wi-Fi 走主控 CPU）"
+
+msgid "WFO Disabled"
+msgstr "WFO 已停用"
+
+msgid "rtl9617c-wfo is disabled in /etc/modules.conf so PE0/PE1 can run general data-plane offloads; select \"Hardware Wi-Fi Offload (WFO)\" below to re-enable after reboot."
+msgstr "当前已在 /etc/modules.conf 禁用 rtl9617c-wfo，PE0/PE1 可直接用于通用数据面卸载；如需恢复 Wi-Fi 硬卸载，请在下方选择「Wi-Fi 硬件卸载 (WFO)」并重启。"
+
+msgid "Runtime clock-gating cannot stop active WFO; select \"Power Saving (All Off)\" below to apply after reboot"
+msgstr "运行中的无线 WFO 无法直接在线关钟；请在下方选择「节能关闭（全部停用）」并在重启后生效"
+
+msgid "Pending Reboot"
+msgstr "待重启"
+
+msgid "Reboot required to restore Wi-Fi Hardware Offload (WFO). Current mode \"%s\" stays active until reboot."
+msgstr "需重启以加载 rtl9617c-wfo 并恢复「Wi-Fi 硬件卸载」。重启前当前模式「%s」保持正常运行。"
+
+msgid "Reboot required: next boot will disable rtl9617c-wfo (Wi-Fi uses host ARM CPU) and release PE0/PE1 for \"%s\". Active WFO continues running until reboot."
+msgstr "需重启生效：下次启动将禁用 rtl9617c-wfo（Wi-Fi 交由 ARM 主控 CPU 处理），并释放 PE0/PE1 切换为「%s」。重启前当前无线 WFO 保持运行。"
+
+msgid "Cancelled pending switch; keeping \"%s\" on boot."
+msgstr "已取消待生效的模式切换，重启仍保持「%s」。"
+
+msgid "Cancel Switch"
+msgstr "取消切换"
+
+msgid "Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot"
+msgstr "在重启后禁用 rtl9617c-wfo 并将 PE0/PE1 切换为节能关闭状态"
+
+msgid "Disable all PE wired offloads and clock-gate PE0/PE1"
+msgstr "停用所有 PE 有线数据面卸载并对 PE0/PE1 关钟节能"
+
+msgid "Saved! PE0/PE1 will release WFO and power off after reboot."
+msgstr "已保存配置！PE0/PE1 将在重启后释放 WFO 并进入节能关闭状态。"
+
+msgid "Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)"
+msgstr "重启后禁用 rtl9617c-wfo 并释放 PE0/PE1 用于 FQ-CoDel / IPsec / SRv6 / 组播 / Direct-RX（Wi-Fi 改由 ARM 主控 CPU 处理）"
+
+msgid "Assign PE0/PE1 to general wired data-plane offload mode"
+msgstr "将 PE0/PE1 切换为通用有线数据面卸载模式"
+
+msgid "Saved! PE0/PE1 will switch to General Data-Plane Offload after reboot."
+msgstr "已保存配置！PE0/PE1 将在重启后释放 WFO 并切换为「通用数据面卸载」模式。"
+
+msgid "Wi-Fi hardware offload (WFO) is active"
+msgstr "当前正在运行 Wi-Fi 硬件卸载 (WFO)"
+
+msgid "Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload"
+msgstr "下次启动恢复加载 rtl9617c-wfo 并重新启用双 PE 无线硬件卸载"
+
+msgid "Saved! Wi-Fi Hardware Offload (WFO) will take effect after reboot."
+msgstr "已保存配置！将在重启后恢复启用 Wi-Fi 硬件卸载 (WFO)。"
+
+msgid "Wi-Fi hardware offload mode kept active on boot."
+msgstr "已取消模式变更，保持开机启用 Wi-Fi 硬件卸载 (WFO)。"
+
+msgid "PE0/PE1 are currently owned by kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO), so live wired feature toggles and clock-gating controls are locked. You can select \"General Data-Plane Offload (Shared)\" or \"Power Saving (All Off)\" above to disable rtl9617c-wfo and switch PE0/PE1 after reboot."
+msgstr "当前 PE0/PE1 正由内核 rtw89 + pe-radio.bin 无线硬件卸载（WFO）独占接管，在线特性开关与关钟控制已锁定；您可以在上方点击「通用数据面卸载（共享）」或「节能关闭（全部停用）」，系统将在禁用 rtl9617c-wfo 并重启后释放 PE0/PE1 给通用卸载使用。"
+
+msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict (even on wireless models once WFO is disabled via reboot). When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
+msgstr "在「通用数据面卸载」模式下，多个有线卸载特性共用同一份裸机固件而无需互斥停用（无线机型在重启停用 WFO 后同样可用）。当某一核心未分配任何开启的特性时，将自动复位并关断时钟（PD_OFFLOAD）以降低功耗与发热。"
+
+msgid "failed to update /etc/modules.conf"
+msgstr "写入 /etc/modules.conf 失败"
+
+msgid "WFO firmware or driver not installed"
+msgstr "未安装 WFO 固件或内核驱动"
