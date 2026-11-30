@@ -309,28 +309,41 @@ return view.extend({
 			if (isWfoCore) {
 				var w = c.wfo;
 				var isPe0 = (w.role === 'rx_uplink' || c.core === 0);
+				var utilPct = isRun ? (Number(c.util_permille) || 0) : 0;
+				var winMs = Number(c.window_cycles) || 0;
+				var busyMs = Number(c.busy_cycles) || 0;
+				var busyWindowStr = winMs > 0
+					? ((busyMs / 1000000).toFixed(2) + ' / ' + (winMs / 1000000).toFixed(0) + ' ms')
+					: '--';
 				var wBadge = isFault ? badge(_('Fault Protected'), 'danger') : badge(_('WFO Running'), 'good');
-				var wKpi = isPe0
+				var wKpi = fmtPct(utilPct);
+				var wFramesSub = isPe0
 					? fmtCount(w.ul_fwd || 0) + ' ' + _('frames')
 					: fmtCount(w.ni_rec || 0) + ' ' + _('frames');
 				var wPill = isPe0
 					? _('Wi-Fi RX / Uplink WFO (802.11 → NI VP)')
 					: _('Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)');
-				var wMeta = isPe0 ? [
+				var wCommonMeta = [
+					E('div', {}, [ 'PrId: ', E('span', { 'class': 'rp-mono' }, isRun ? (c.cp0_prid || '--') : '--') ]),
+					E('div', {}, _('Uptime: %s').format(fmtUptime(c.uptime_ms))),
+					E('div', {}, _('Watchdog Heartbeat: %s').format(String(c.heartbeat || 0))),
+					E('div', {}, _('Busy / Window: %s').format(busyWindowStr))
+				];
+				var wMeta = isPe0 ? wCommonMeta.concat([
 					E('div', {}, [ _('WFO Firmware:'), ' ', E('span', { 'class': 'rp-mono' }, w.firmware || 'rtl9617c/pe-radio.bin') ]),
 					E('div', {}, _('Attached Radios: %d (%s)').format(w.radios || 0, (w.vps && w.vps.length) ? w.vps.join(', ') : '--')),
 					E('div', {}, _('Air Captured: %s').format(fmtCount(w.cap || 0))),
 					E('div', {}, _('HW Uplink Fwd: %s').format(fmtCount(w.ul_fwd || 0))),
 					E('div', {}, _('Uplink A-MSDU: %s').format(fmtCount(w.ul_amsdu || 0))),
 					E('div', {}, _('NI Busy / Faults: %s / %s').format(fmtCount(w.ni_busy || 0), String(w.faults || 0)))
-				] : [
+				]) : wCommonMeta.concat([
 					E('div', {}, [ _('WFO Firmware:'), ' ', E('span', { 'class': 'rp-mono' }, w.firmware || 'rtl9617c/pe-radio.bin') ]),
 					E('div', {}, _('Attached Radios: %d (%s)').format(w.radios || 0, (w.cpus && w.cpus.length) ? w.cpus.join(', ') : '--')),
 					E('div', {}, _('NI Sent / Reclaimed: %s / %s').format(fmtCount(w.ni_sent || 0), fmtCount(w.ni_rec || 0))),
 					E('div', {}, _('HW MPDU / A-MSDU: %s / %s').format(fmtCount(w.mpdu || 0), fmtCount(w.amsdu || 0))),
 					E('div', {}, _('TX Drops / Failures: %s / %s').format(fmtCount(w.drop || 0), fmtCount(w.ni_fail || 0))),
 					E('div', {}, _('Active Peers / Faults: %s / %s').format(String(w.peers || 0), String(w.faults || 0)))
-				];
+				]);
 
 				return E('div', { 'class': 'rp-card' }, [
 					E('div', { 'class': 'rp-card-head' }, [
@@ -339,10 +352,10 @@ return view.extend({
 					]),
 					E('div', { 'style': 'display:flex;align-items:baseline;justify-content:space-between;gap:10px' }, [
 						E('div', { 'class': 'rp-kpi' }, wKpi),
-						E('div', { 'class': 'rp-kpi-sub' }, fmtMhz(c.pe_clk_hz || st.pe_clk_hz))
+						E('div', { 'class': 'rp-kpi-sub' }, fmtMhz(c.pe_clk_hz || st.pe_clk_hz) + ' · ' + wFramesSub)
 					]),
-					E('div', { 'class': isFault ? 'rp-meter is-danger' : 'rp-meter is-good' }, [
-						E('span', { 'style': 'width:100%' })
+					E('div', { 'class': isFault ? 'rp-meter is-danger' : meterClass(utilPct) }, [
+						E('span', { 'style': 'width:' + (isFault ? 100 : (utilPct / 10)).toFixed(1) + '%' })
 					]),
 					E('div', { 'style': 'margin-top:6px;min-height:26px' }, [
 						E('span', { 'class': 'rp-pill' }, wPill)

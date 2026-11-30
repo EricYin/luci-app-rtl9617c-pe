@@ -413,3 +413,6 @@ msgstr ""
 
 msgid "frames"
 msgstr ""
+
+msgid "Busy / Window: %s"
+msgstr ""

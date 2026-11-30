@@ -511,3 +511,6 @@ msgstr "无线就绪 (%s) · 已装 WFO 固件 (%s)"
 
 msgid "frames"
 msgstr "帧"
+
+msgid "Busy / Window: %s"
+msgstr "忙时 / 采样窗: %s"
