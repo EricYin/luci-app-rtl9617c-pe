@@ -31,14 +31,14 @@
 
 ### 1. General Wired Dataplane Offload Mode (Youhua PT1500-H10)
 <div align="center">
-  <img src="docs/images/pe-dashboard.png" alt="RTL9617C PE Coprocessor Wired Offload Dashboard" width="95%" />
+  <img src="docs/images/en/pe-dashboard.png" alt="RTL9617C PE Coprocessor Wired Offload Dashboard" width="95%" />
   <br />
   <sub>Live Youhua PT1500-H10 capture: dual 800 MHz cores running 4/5 non-exclusive wired offload features (FQ-CoDel, SRv6, Multicast, L3QM Direct-RX)</sub>
 </div>
 
 ### 2. Hardware Wi-Fi Offload (WFO) Mode (Tianyi TYFZA1)
 <div align="center">
-  <img src="docs/images/pe-wfo.png" alt="Tianyi TYFZA1 PE Coprocessor Wi-Fi WFO Dashboard" width="95%" />
+  <img src="docs/images/en/pe-wfo.png" alt="Tianyi TYFZA1 PE Coprocessor Wi-Fi WFO Dashboard" width="95%" />
   <br />
   <sub>Live Tianyi TYFZA1 capture: kernel <code>rtw89 + rtl9617c/pe-radio.bin</code> active across 2/2 radios — PE0 handling RX Uplink WFO and PE1 handling TX Downlink WFO</sub>
 </div>
