@@ -4,6 +4,8 @@
 
 **Realtek RTL9617C (Taurus) 双核 Taroko PE0 / PE1 协处理器实时监控看板与一键模式控制台**
 
+**简体中文** | [English](README_EN.md)
+
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](LICENSE)
 [![Target: RTL9617C](https://img.shields.io/badge/Target-RTL9617C%20(Taurus)-brightgreen.svg)](https://github.com/crysister/rtl9617c-packages)
 [![i18n: 中文 / EN](https://img.shields.io/badge/i18n-简体中文%20%7C%20English-blueviolet.svg)](#界面展示)
