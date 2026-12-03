@@ -28,10 +28,18 @@
 
 ## 🖼️ 实机界面展示
 
+### 1. 通用有线数据面卸载模式（友华 PT1500-H10）
 <div align="center">
-  <img src="docs/images/pe-dashboard.png" alt="RTL9617C PE 协处理器实时看板" width="95%" />
+  <img src="docs/images/pe-dashboard.png" alt="RTL9617C PE 协处理器通用有线数据面卸载看板" width="95%" />
   <br />
-  <sub>Youhua PT1500-H10 实机 PE 协处理器看板：双核 800 MHz、4/5 非独占有线卸载特性运行中、实时 DMA VP4/VP5 与看门狗心跳监控</sub>
+  <sub>Youhua PT1500-H10 实机：双核 800 MHz、4/5 非独占有线卸载特性（FQ-CoDel / SRv6 / 组播 / L3QM 直通）运行中</sub>
+</div>
+
+### 2. 硬件 Wi-Fi 卸载（WFO）模式（天邑 TYFZA1）
+<div align="center">
+  <img src="docs/images/pe-wfo.png" alt="天邑 TYFZA1 PE 协处理器无线 WFO 运行看板" width="95%" />
+  <br />
+  <sub>Tianyi TYFZA1 实机：内核 <code>rtw89 + rtl9617c/pe-radio.bin</code> 无线 WFO 运行中，PE0 承接上行 RX WFO、PE1 承接下行 TX WFO</sub>
 </div>
 
 ---
