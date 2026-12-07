@@ -1,508 +1,369 @@
 msgid ""
-msgstr ""
-"Project-Id-Version: luci-app-rtl9617c-pe\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "%d active"
 msgstr ""
-
 msgid "(No log output from this core yet)"
 msgstr ""
-
 msgid "Action"
 msgstr ""
-
 msgid "All Off (Power Saving)"
 msgstr ""
-
 msgid "All PE offload features disabled; PE0/PE1 have been reset and clock-gated."
 msgstr ""
-
-msgid "Applied PE data-plane queue & shaping parameters (FQ Shaping=%d kbps, ECN=%d)."
-msgstr ""
-
-msgid "Assign PE0/PE1 to hardware Wi-Fi offload"
-msgstr ""
-
 msgid "Assigned \"%s\" to PE%d."
 msgstr ""
-
 msgid "Available"
 msgstr ""
-
 msgid "Clock-Gated"
 msgstr ""
-
 msgid "CoDel Target Delay (us)"
 msgstr ""
-
 msgid "Core"
 msgstr ""
-
 msgid "Current Operating Mode"
 msgstr ""
-
 msgid "DMA VP: %s"
 msgstr ""
-
 msgid "Disable"
 msgstr ""
-
 msgid "Disable All & Save Power"
 msgstr ""
-
 msgid "Disabled"
 msgstr ""
-
 msgid "Disabled PE offload for \"%s\"."
 msgstr ""
-
 msgid "Driver Not Loaded"
 msgstr ""
-
 msgid "Driver Ready"
 msgstr ""
-
 msgid "Enable"
 msgstr ""
-
 msgid "Enable ECN CE Marking"
 msgstr ""
-
 msgid "Enabled non-exclusive offload features (idle cores are clock-gated automatically)"
 msgstr ""
-
 msgid "Enabled on PE%d: \"%s\"."
 msgstr ""
-
 msgid "Enqueue / Bypass: %s / %s"
 msgstr ""
-
 msgid "FQ-CoDel Shaping Rate (kbps, 0=unlimited)"
 msgstr ""
-
 msgid "Fault Protected"
 msgstr ""
-
 msgid "Feature Mask:"
 msgstr ""
-
 msgid "Framework Placeholder"
 msgstr ""
-
-msgid "Framework reserved; the 0x90500000 crypto engine is managed by kernel rtk-taurus-crypto and encryption runs on ARMv8 AES-CE"
-msgstr ""
-
-msgid "Framework reserved; variable-length SRv6 encapsulation is handled by the kernel network stack and FE flow entries"
-msgstr ""
-
 msgid "General Data-Plane Offload (Shared)"
 msgstr ""
-
 msgid "General Wired Data-Plane Offload"
 msgstr ""
-
 msgid "Hardware Direct"
 msgstr ""
-
 msgid "Hardware FQ-CoDel Fair Queueing"
 msgstr ""
-
 msgid "Hardware Multicast Queue Offload"
 msgstr ""
-
 msgid "Hardware Offload"
 msgstr ""
-
 msgid "Hardware Wi-Fi Offload (WFO)"
 msgstr ""
-
 msgid "Hooked into NI TX and DMA LSO VP direct-transmit engine; coexists with other wired offloads on the same core"
 msgstr ""
-
-msgid "IPsec ESP Offload Framework"
-msgstr ""
-
 msgid "Idle Ready"
 msgstr ""
-
-msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict. When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
-msgstr ""
-
-msgid "Monitor PE0/PE1 real-time clocks, DMA VP hardware direct queues, and AQM drop/ECN counters with live core migration and power-saving clock gating."
-msgstr ""
-
 msgid "Multicast Pacing Rate (kbps, 0=unlimited)"
 msgstr ""
-
 msgid "No features assigned (idle power-saving)"
 msgstr ""
-
 msgid "No wireless NIC on this device (wired data-plane offload only)"
 msgstr ""
-
 msgid "Offload Feature"
 msgstr ""
-
 msgid "On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here."
 msgstr ""
-
 msgid "Operation failed: %s"
 msgstr ""
-
 msgid "Owner Module"
 msgstr ""
-
 msgid "PE AXI Bus: %s · %s"
 msgstr ""
-
 msgid "PE Bare-Metal Runtime Log (Live Ring Buffer)"
 msgstr ""
-
 msgid "PE Coprocessor Dashboard"
 msgstr ""
-
 msgid "PE Core Frequency"
 msgstr ""
-
-msgid "PE FQ-CoDel & Multicast Data-Plane Parameters (1ns PTP Hardware Timer)"
-msgstr ""
-
 msgid "PE Feature Allocation (One-Click Disable & Live Core Migration)"
 msgstr ""
-
 msgid "PE Role Mode & One-Click Release"
 msgstr ""
-
 msgid "PE%d Coprocessor"
 msgstr ""
-
 msgid "PE%d MIPS-I self-test passed (CRC verified)."
 msgstr ""
-
 msgid "PE0 Log"
 msgstr ""
-
 msgid "PE1 Log"
 msgstr ""
-
 msgid "Packets / Traffic / AQM"
 msgstr ""
-
 msgid "Please ensure rtl9617c-pe-offload is installed and restart rpcd."
 msgstr ""
-
 msgid "Port Shaping & Queueing"
 msgstr ""
-
 msgid "Power Saving (All Off)"
 msgstr ""
-
 msgid "Queue %s · Drops %s · ECN %s"
 msgstr ""
-
 msgid "RPC error: %s"
 msgstr ""
-
 msgid "Run 8000 rounds of FNV-1a verification on PE%d to test real compute throughput and utilization reporting"
 msgstr ""
-
 msgid "Running"
 msgstr ""
-
 msgid "Runs 64-queue FQ-CoDel in PE bypass (with 1ns PTP-timed shaping and ECN marking) to eliminate uplink/proxy bufferbloat"
 msgstr ""
-
-msgid "SRv6 / Variable Tunnel Header Framework"
-msgstr ""
-
 msgid "Save & Apply Live"
 msgstr ""
-
 msgid "Self-Test"
 msgstr ""
-
 msgid "Standby"
 msgstr ""
-
 msgid "Status"
 msgstr ""
-
-msgid "Status placeholder only (crypto runs on kernel ARMv8 AES-CE, not bound to PE DMA TX path)"
-msgstr ""
-
-msgid "Status placeholder only (not currently bound to PE DMA TX path)"
-msgstr ""
-
 msgid "Stopped"
 msgstr ""
-
-msgid "Switched to Wi-Fi hardware offload mode."
-msgstr ""
-
 msgid "Switched to general wired data-plane offload mode."
 msgstr ""
-
 msgid "Switched to power-saving off mode; PE0/PE1 clock-gated."
 msgstr ""
-
 msgid "Takes over host-originated multicast/broadcast packets via PE and a dedicated DMA LSO VP with optional rate pacing"
 msgstr ""
-
-msgid "Tip: If your actual GPON/EPON uplink is around 250 Mbps and proxied uploads trigger upstream bufferbloat, set the FQ-CoDel shaping rate slightly below measured capacity (e.g. 235000 kbps) so the bottleneck queue stays inside PE CoDel. Set to 0 for 64-flow fair queueing and lossless pass-through."
-msgstr ""
-
 msgid "Unable to connect to luci.rtl9617c-pe service"
 msgstr ""
-
 msgid "Unavailable"
 msgstr ""
-
 msgid "Unbound"
 msgstr ""
-
 msgid "Unknown error"
 msgstr ""
-
 msgid "Uptime: %s"
 msgstr ""
-
 msgid "Utilization"
 msgstr ""
-
 msgid "VP%s Ready"
 msgstr ""
-
 msgid "VPN Hardware Offload"
 msgstr ""
-
 msgid "Watchdog Heartbeat: %s"
 msgstr ""
-
 msgid "Wi-Fi Hardware Offload"
 msgstr ""
-
 msgid "Wireless Offload Detection"
 msgstr ""
-
 msgid "Wireless detected (%s) · WFO firmware not installed"
 msgstr ""
-
-msgid "Wireless ready (%s) · WFO supported"
+msgid "%d entries"
 msgstr ""
-
-
+msgid "(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})"
+msgstr ""
+msgid "ARM-Owned"
+msgstr ""
+msgid "Active PE Hardware IPsec SA & SRv6 Policies"
+msgstr ""
+msgid "Applied PE parameters (FQ=%d kbps, ECN=%d, Direct-RX LDPID=%d)."
+msgstr ""
+msgid "Applied PE%d hardware rule."
+msgstr ""
+msgid "Apply Command"
+msgstr ""
+msgid "Armed (%s · Ops %s / Err %s)"
+msgstr ""
+msgid "Crypto KAT"
+msgstr ""
+msgid "Direct ASIC RX Ring (L3QM EPP_FIFO 4/5)"
+msgstr ""
+msgid "Direct-RX Egress LDPID (25=L3FE, 6=LAN1, 7=PON)"
+msgstr ""
+msgid "Flush Table"
+msgstr ""
+msgid "Flushed PE%d rules."
+msgstr ""
+msgid "HW Crypto: %s"
+msgstr ""
+msgid "Hardware IPsec ESP Offload (PE + 0x90500000)"
+msgstr ""
+msgid "Hardware SRv6 (End / H.Encaps / End.DX)"
+msgstr ""
+msgid "Hardware zero-copy RX-to-TX inner loop (L3FE -> L3QM EPP_FIFO 4/5 -> PE0/PE1 -> DMA LSO VP) bypassing Cortex-A55 completely"
+msgstr ""
+msgid "IPsec ESP SA"
+msgstr ""
+msgid "L3QM Direct-RX: %s"
+msgstr ""
+msgid "Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating."
+msgstr ""
+msgid "Off"
+msgstr ""
+msgid "PE Data-Plane & Direct-RX Parameters (1ns PTP Hardware Timer)"
+msgstr ""
+msgid "PE%d HW Crypto AES-128-GCM KAT passed (rev 0x20200104)."
+msgstr ""
+msgid "Program PE IPsec ESP SA / SRv6 Policy"
+msgstr ""
+msgid "Ready · Recycled %s"
+msgstr ""
+msgid "SRv6 Policy"
+msgstr ""
+msgid "Tip: Direct-RX LDPID 25 (0x19) re-injects packets cleanly into L3FE for hardware routing; use L3 CLS TCAM redirect (ldpid=pe0/pe1) to steer specific flows into PE0/PE1 zero-CPU rings."
+msgstr ""
+msgid "Verify ATU[7] 0x90500000 HW Crypto DMA from PE%d using NIST AES-128-GCM KAT"
+msgstr ""
+msgid "Zero-CPU IPsec ESP (AES-GCM-16 / AES-CBC) via L3QM Direct-RX (LDPID 0x14/0x15), exclusive ATU[7] 0x90500000 Crypto DMA, and DMA LSO VP TX"
+msgstr ""
+msgid "Zero-CPU IPv6 Segment Routing (End SL-decrement, H.Encaps SRH push, End.DX decap) via L3QM Direct-RX and DMA LSO VP direct TX"
+msgstr ""
 msgid "%d / %d active"
 msgstr ""
-
 msgid "%d peers · %d faults"
 msgstr ""
-
 msgid "Active Peers / Faults: %s / %s"
 msgstr ""
-
 msgid "Active WFO radios (PE0 handles Wi-Fi RX/uplink, PE1 handles Wi-Fi TX/downlink)"
 msgstr ""
-
 msgid "Air Captured: %s"
 msgstr ""
-
 msgid "Attached Radios: %d (%s)"
 msgstr ""
-
 msgid "Busy %s"
 msgstr ""
-
 msgid "Detached"
 msgstr ""
-
 msgid "Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead)."
 msgstr ""
-
 msgid "Fail %s"
 msgstr ""
-
 msgid "HW MPDU / A-MSDU: %s / %s"
 msgstr ""
-
 msgid "HW Uplink Fwd: %s"
 msgstr ""
-
 msgid "Interface / HW Path"
 msgstr ""
-
 msgid "Kernel WFO Ready"
 msgstr ""
-
 msgid "Locked by WFO"
 msgstr ""
-
 msgid "Managed by kernel Wi-Fi WFO (pe-radio.bin)"
 msgstr ""
-
 msgid "Monitor PE0/PE1 real-time clocks and kernel Dual-PE Wi-Fi Hardware Offload (WFO) telemetry across active radios."
 msgstr ""
-
 msgid "NI + UL Armed"
 msgstr ""
-
 msgid "NI Busy / Faults: %s / %s"
 msgstr ""
-
 msgid "NI Sent / Reclaimed: %s / %s"
 msgstr ""
-
 msgid "PE0 Uplink WFO"
 msgstr ""
-
 msgid "PE0/PE1 are actively managed by kernel Wi-Fi WFO (pe-radio.bin)"
 msgstr ""
-
-msgid "PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links."
-msgstr ""
-
 msgid "PE1 Downlink WFO"
 msgstr ""
-
 msgid "PE Kernel WFO Telemetry (Live Snapshot)"
 msgstr ""
-
 msgid "Partial"
 msgstr ""
-
 msgid "Peers / Faults"
 msgstr ""
-
 msgid "Radio / Driver"
 msgstr ""
-
 msgid "TX Drops / Failures: %s / %s"
 msgstr ""
-
 msgid "Uplink A-MSDU: %s"
 msgstr ""
-
 msgid "WFO Active"
 msgstr ""
-
 msgid "WFO Exclusive"
 msgstr ""
-
 msgid "WFO Firmware:"
 msgstr ""
-
 msgid "WFO Running"
 msgstr ""
-
 msgid "Wi-Fi Hardware Offload Radios (Dual-PE WFO)"
 msgstr ""
-
 msgid "Wi-Fi RX / Uplink WFO (802.11 → NI VP)"
 msgstr ""
-
 msgid "Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)"
 msgstr ""
-
 msgid "Wireless WFO active (%s) · %s"
 msgstr ""
-
 msgid "Wireless ready (%s) · WFO firmware installed (%s)"
 msgstr ""
-
 msgid "frames"
 msgstr ""
-
 msgid "Busy / Window: %s"
 msgstr ""
-
 msgid "Confirm System Reboot"
 msgstr ""
-
 msgid "Reboot now so PE0/PE1 switch to \"%s\" on boot? Network and wireless connections will briefly drop during reboot."
 msgstr ""
-
 msgid "Cancel"
 msgstr ""
-
 msgid "Rebooting…"
 msgstr ""
-
 msgid "Waiting for device..."
 msgstr ""
-
 msgid "Reboot failed: %s"
 msgstr ""
-
 msgid "Reboot Now"
 msgstr ""
-
 msgid "Wireless (%s) · WFO disabled (Host CPU Wi-Fi active)"
 msgstr ""
-
 msgid "WFO Disabled"
 msgstr ""
-
 msgid "rtl9617c-wfo is disabled in /etc/modules.conf so PE0/PE1 can run general data-plane offloads; select \"Hardware Wi-Fi Offload (WFO)\" below to re-enable after reboot."
 msgstr ""
-
 msgid "Runtime clock-gating cannot stop active WFO; select \"Power Saving (All Off)\" below to apply after reboot"
 msgstr ""
-
 msgid "Pending Reboot"
 msgstr ""
-
 msgid "Reboot required to restore Wi-Fi Hardware Offload (WFO). Current mode \"%s\" stays active until reboot."
 msgstr ""
-
 msgid "Reboot required: next boot will disable rtl9617c-wfo (Wi-Fi uses host ARM CPU) and release PE0/PE1 for \"%s\". Active WFO continues running until reboot."
 msgstr ""
-
 msgid "Cancelled pending switch; keeping \"%s\" on boot."
 msgstr ""
-
 msgid "Cancel Switch"
 msgstr ""
-
 msgid "Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot"
 msgstr ""
-
 msgid "Disable all PE wired offloads and clock-gate PE0/PE1"
 msgstr ""
-
 msgid "Saved! PE0/PE1 will release WFO and power off after reboot."
 msgstr ""
-
 msgid "Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)"
 msgstr ""
-
 msgid "Assign PE0/PE1 to general wired data-plane offload mode"
 msgstr ""
-
 msgid "Saved! PE0/PE1 will switch to General Data-Plane Offload after reboot."
 msgstr ""
-
 msgid "Wi-Fi hardware offload (WFO) is active"
 msgstr ""
-
 msgid "Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload"
 msgstr ""
-
 msgid "Saved! Wi-Fi Hardware Offload (WFO) will take effect after reboot."
 msgstr ""
-
 msgid "Wi-Fi hardware offload mode kept active on boot."
 msgstr ""
-
 msgid "PE0/PE1 are currently owned by kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO), so live wired feature toggles and clock-gating controls are locked. You can select \"General Data-Plane Offload (Shared)\" or \"Power Saving (All Off)\" above to disable rtl9617c-wfo and switch PE0/PE1 after reboot."
 msgstr ""
-
 msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict (even on wireless models once WFO is disabled via reboot). When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
 msgstr ""
-
 msgid "failed to update /etc/modules.conf"
 msgstr ""
-
 msgid "WFO firmware or driver not installed"
+msgstr ""
+msgid "IPsec syntax: add <idx> <enc|dec> gcm <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
 msgstr ""

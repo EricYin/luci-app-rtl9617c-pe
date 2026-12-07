@@ -1,606 +1,377 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: luci-app-rtl9617c-pe\n"
-"PO-Revision-Date: 2026-11-26 14:00+0800\n"
-"Last-Translator: RTL9617C Maintainers\n"
+"Project-Id-Version: rtl9617c-pe\n"
+"PO-Revision-Date: 2026-12-07 20:45+0800\n"
+"Last-Translator: crysister\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "%d active"
 msgstr "共 %d 项占用"
-
 msgid "(No log output from this core yet)"
 msgstr "(当前核心暂无日志输出)"
-
 msgid "Action"
 msgstr "操作"
-
 msgid "All Off (Power Saving)"
 msgstr "全部关闭（节能）"
-
 msgid "All PE offload features disabled; PE0/PE1 have been reset and clock-gated."
 msgstr "已一键关闭所有 PE 卸载功能，PE0/PE1 已复位并关钟省电。"
-
-msgid "Applied PE data-plane queue & shaping parameters (FQ Shaping=%d kbps, ECN=%d)."
-msgstr "已应用 PE 数据面队列与整形参数（FQ 整形=%d kbps, ECN=%d）。"
-
-msgid "Assign PE0/PE1 to hardware Wi-Fi offload"
-msgstr "将 PE0/PE1 切换给硬件 Wi-Fi 卸载"
-
 msgid "Assigned \"%s\" to PE%d."
 msgstr "已将「%s」分配到 PE%d。"
-
 msgid "Available"
 msgstr "可用"
-
 msgid "Clock-Gated"
 msgstr "已关钟省电"
-
 msgid "CoDel Target Delay (us)"
 msgstr "CoDel 目标延迟 (us)"
-
 msgid "Core"
 msgstr "挂载核"
-
 msgid "Current Operating Mode"
 msgstr "当前工作模式"
-
 msgid "DMA VP: %s"
 msgstr "DMA VP: %s"
-
 msgid "Disable"
 msgstr "一键关闭"
-
 msgid "Disable All & Save Power"
 msgstr "一键关闭全部并省电"
-
 msgid "Disabled"
 msgstr "未启用"
-
 msgid "Disabled PE offload for \"%s\"."
 msgstr "已关闭「%s」的 PE 卸载。"
-
 msgid "Driver Not Loaded"
 msgstr "驱动未加载"
-
 msgid "Driver Ready"
 msgstr "驱动就绪"
-
 msgid "Enable"
 msgstr "启用"
-
 msgid "Enable ECN CE Marking"
 msgstr "启用 ECN CE 标记"
-
 msgid "Enabled non-exclusive offload features (idle cores are clock-gated automatically)"
 msgstr "已启用非独占卸载功能数（空闲核自动关钟省电）"
-
 msgid "Enabled on PE%d: \"%s\"."
 msgstr "已在 PE%d 上启用「%s」。"
-
 msgid "Enqueue / Bypass: %s / %s"
 msgstr "入队/旁路: %s / %s"
-
 msgid "FQ-CoDel Shaping Rate (kbps, 0=unlimited)"
 msgstr "FQ-CoDel 整形带宽 (kbps, 0=不限)"
-
 msgid "Fault Protected"
 msgstr "故障已保护"
-
 msgid "Feature Mask:"
 msgstr "特性掩码:"
-
 msgid "Framework Placeholder"
 msgstr "仅框架占位"
-
-msgid "Framework reserved; the 0x90500000 crypto engine is managed by kernel rtk-taurus-crypto and encryption runs on ARMv8 AES-CE"
-msgstr "框架保留；当前 0x90500000 密码引擎由内核 rtk-taurus-crypto 管理，加解密由 ARMv8 AES-CE 承担"
-
-msgid "Framework reserved; variable-length SRv6 encapsulation is handled by the kernel network stack and FE flow entries"
-msgstr "框架保留；当前变长 SRv6 封装由内核网络栈与 FE 表项协同承担"
-
 msgid "General Data-Plane Offload (Shared)"
 msgstr "通用数据面卸载（非独占共存）"
-
 msgid "General Wired Data-Plane Offload"
 msgstr "通用有线数据面卸载"
-
 msgid "Hardware Direct"
 msgstr "硬件直通"
-
 msgid "Hardware FQ-CoDel Fair Queueing"
 msgstr "FQ-CoDel 硬件公平队列"
-
 msgid "Hardware Multicast Queue Offload"
 msgstr "组播队列硬件直发"
-
 msgid "Hardware Offload"
 msgstr "硬件加速与卸载"
-
 msgid "Hardware Wi-Fi Offload (WFO)"
 msgstr "硬件 Wi-Fi 卸载 (WFO)"
-
 msgid "Hooked into NI TX and DMA LSO VP direct-transmit engine; coexists with other wired offloads on the same core"
 msgstr "已接入 NI TX 钩子与 DMA LSO VP 直发引擎，可与其他有线卸载同核共存"
-
-msgid "IPsec ESP Offload Framework"
-msgstr "IPsec ESP 卸载框架"
-
 msgid "Idle Ready"
 msgstr "空载就绪"
-
-msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict. When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
-msgstr "在“通用数据面卸载”模式下，多个有线卸载功能共享同一份裸机固件，无独占冲突；某颗 PE 没有任何功能占用时会自动复位并关闭其时钟（PD_OFFLOAD）以降低功耗与发热。"
-
-msgid "Monitor PE0/PE1 real-time clocks, DMA VP hardware direct queues, and AQM drop/ECN counters with live core migration and power-saving clock gating."
-msgstr "监控 PE0 / PE1 实时主频、DMA VP 硬件直通队列、AQM 丢包/ECN 统计，支持无重启热迁移与节能关钟。"
-
 msgid "Multicast Pacing Rate (kbps, 0=unlimited)"
 msgstr "组播平滑限速 (kbps, 0=不限)"
-
 msgid "No features assigned (idle power-saving)"
 msgstr "无功能占用（空闲省电）"
-
 msgid "No wireless NIC on this device (wired data-plane offload only)"
 msgstr "当前机型无无线网卡（仅启用有线数据面卸载）"
-
 msgid "Offload Feature"
 msgstr "卸载功能"
-
 msgid "On wireless models in the same SoC family with WFO firmware installed, you can switch to Wi-Fi hardware offload here."
 msgstr "同家族无线机型接入 WFO 固件后，可在此一键切换无线硬件卸载。"
-
 msgid "Operation failed: %s"
 msgstr "操作失败: %s"
-
 msgid "Owner Module"
 msgstr "归属模块"
-
 msgid "PE AXI Bus: %s · %s"
 msgstr "PE AXI 总线: %s · %s"
-
 msgid "PE Bare-Metal Runtime Log (Live Ring Buffer)"
 msgstr "PE 裸机运行日志（实时环形缓冲）"
-
 msgid "PE Coprocessor Dashboard"
 msgstr "PE 协处理器看板"
-
 msgid "PE Core Frequency"
 msgstr "PE 核心频率"
-
-msgid "PE FQ-CoDel & Multicast Data-Plane Parameters (1ns PTP Hardware Timer)"
-msgstr "PE FQ-CoDel 与组播数据面参数（1ns PTP 硬件定时）"
-
 msgid "PE Feature Allocation (One-Click Disable & Live Core Migration)"
 msgstr "PE 功能占用明细（支持一键关闭与动态迁移核心）"
-
 msgid "PE Role Mode & One-Click Release"
 msgstr "PE 角色模式与一键释放"
-
 msgid "PE%d Coprocessor"
 msgstr "PE%d 协处理器"
-
 msgid "PE%d MIPS-I self-test passed (CRC verified)."
 msgstr "PE%d MIPS-I 自检通过（CRC 校验一致）。"
-
 msgid "PE0 Log"
 msgstr "PE0 日志"
-
 msgid "PE1 Log"
 msgstr "PE1 日志"
-
 msgid "Packets / Traffic / AQM"
 msgstr "报文 / 流量 / AQM"
-
 msgid "Please ensure rtl9617c-pe-offload is installed and restart rpcd."
 msgstr "请确认已安装 rtl9617c-pe-offload 并重启 rpcd 服务。"
-
 msgid "Port Shaping & Queueing"
 msgstr "网口总限速与排队"
-
 msgid "Power Saving (All Off)"
 msgstr "节能关闭（全停）"
-
 msgid "Queue %s · Drops %s · ECN %s"
 msgstr "队列 %s · 丢包 %s · ECN %s"
-
 msgid "RPC error: %s"
 msgstr "调用异常: %s"
-
 msgid "Run 8000 rounds of FNV-1a verification on PE%d to test real compute throughput and utilization reporting"
 msgstr "向 PE%d 发送 8000 轮 FNV-1a 校验以验证实机算力与占用率统计"
-
 msgid "Running"
 msgstr "运行中"
-
 msgid "Runs 64-queue FQ-CoDel in PE bypass (with 1ns PTP-timed shaping and ECN marking) to eliminate uplink/proxy bufferbloat"
 msgstr "在 PE 旁路运行 64 队列 FQ-CoDel（支持 1ns PTP 定时整形与 ECN 标记），消除上行/代理路径缓冲膨胀"
-
-msgid "SRv6 / Variable Tunnel Header Framework"
-msgstr "SRv6 / 变长隧道头框架"
-
 msgid "Save & Apply Live"
 msgstr "保存并热生效"
-
 msgid "Self-Test"
 msgstr "核自检"
-
 msgid "Standby"
 msgstr "待机"
-
 msgid "Status"
 msgstr "状态"
-
-msgid "Status placeholder only (crypto runs on kernel ARMv8 AES-CE, not bound to PE DMA TX path)"
-msgstr "仅状态占位（实机密码由内核 ARMv8 AES-CE 执行，未绑定 PE DMA TX 路径）"
-
-msgid "Status placeholder only (not currently bound to PE DMA TX path)"
-msgstr "仅状态占位（当前未绑定 PE DMA TX 路径）"
-
 msgid "Stopped"
 msgstr "已停止"
-
-msgid "Switched to Wi-Fi hardware offload mode."
-msgstr "已切换为 Wi-Fi 硬件卸载模式。"
-
 msgid "Switched to general wired data-plane offload mode."
 msgstr "已切换为通用有线数据面卸载模式。"
-
 msgid "Switched to power-saving off mode; PE0/PE1 clock-gated."
 msgstr "已切换为节能关闭模式，PE0/PE1 关钟。"
-
 msgid "Takes over host-originated multicast/broadcast packets via PE and a dedicated DMA LSO VP with optional rate pacing"
 msgstr "接管主机侧发送的组播/广播报文，经 PE 与独立 DMA LSO VP 发送并支持可选速率平滑"
-
-msgid "Tip: If your actual GPON/EPON uplink is around 250 Mbps and proxied uploads trigger upstream bufferbloat, set the FQ-CoDel shaping rate slightly below measured capacity (e.g. 235000 kbps) so the bottleneck queue stays inside PE CoDel. Set to 0 for 64-flow fair queueing and lossless pass-through."
-msgstr "提示：若光猫上行实际带宽约 250 Mbps 且经代理上传触发上游缓存延迟飙升，可将 FQ-CoDel 整形带宽设为略低于实测上限（如 235000 kbps）以将瓶颈队列锁定在 PE CoDel 中；设为 0 则仅做 64 流公平调度与无损直发。"
-
 msgid "Unable to connect to luci.rtl9617c-pe service"
 msgstr "无法连接 luci.rtl9617c-pe 服务"
-
 msgid "Unavailable"
 msgstr "不可用"
-
 msgid "Unbound"
 msgstr "未绑定"
-
 msgid "Unknown error"
 msgstr "未知错误"
-
 msgid "Uptime: %s"
 msgstr "运行时长: %s"
-
 msgid "Utilization"
 msgstr "功能占用率"
-
 msgid "VP%s Ready"
 msgstr "VP%s 就绪"
-
 msgid "VPN Hardware Offload"
 msgstr "VPN 硬件加速"
-
 msgid "Watchdog Heartbeat: %s"
 msgstr "看门狗心跳: %s"
-
 msgid "Wi-Fi Hardware Offload"
 msgstr "Wi-Fi 硬件卸载"
-
 msgid "Wireless Offload Detection"
 msgstr "无线卸载探测"
-
 msgid "Wireless detected (%s) · WFO firmware not installed"
 msgstr "检测到无线 (%s) · 未装 WFO 固件"
-
-msgid "Wireless ready (%s) · WFO supported"
-msgstr "无线就绪 (%s) · 支持 WFO"
-
 msgid "%d entries"
 msgstr "共 %d 条策略"
-
 msgid "(No PE IPsec SAs or SRv6 rules programmed yet; configure via the panel below or /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule})"
 msgstr "（当前尚未下发 PE IPsec SA 或 SRv6 策略，可在下方配置或写入 /sys/kernel/rtl9617c_pe/pe{0,1}/{ipsec_sa,srv6_rule}）"
-
 msgid "ARM-Owned"
 msgstr "归属 ARM 内核"
-
 msgid "Active PE Hardware IPsec SA & SRv6 Policies"
 msgstr "PE 硬件 IPsec SA 与 SRv6 策略表"
-
 msgid "Applied PE parameters (FQ=%d kbps, ECN=%d, Direct-RX LDPID=%d)."
 msgstr "已应用 PE 参数（FQ 整形=%d kbps, ECN=%d, 直通 RX LDPID=%d）。"
-
 msgid "Applied PE%d hardware rule."
 msgstr "已下发 PE%d 硬件规则。"
-
 msgid "Apply Command"
 msgstr "下发指令"
-
 msgid "Armed (%s · Ops %s / Err %s)"
 msgstr "已接管 (%s · 运算 %s / 错误 %s)"
-
 msgid "Crypto KAT"
 msgstr "密码引擎自检"
-
 msgid "Direct ASIC RX Ring (L3QM EPP_FIFO 4/5)"
 msgstr "ASIC 硬件直通收包环路 (L3QM EPP_FIFO 4/5)"
-
 msgid "Direct-RX Egress LDPID (25=L3FE, 6=LAN1, 7=PON)"
 msgstr "直通 RX 出口 LDPID（25=回注 L3FE, 6=LAN1, 7=PON）"
-
 msgid "Flush Table"
 msgstr "清空表项"
-
 msgid "Flushed PE%d rules."
 msgstr "已清空 PE%d 规则表。"
-
 msgid "HW Crypto: %s"
 msgstr "硬件密码核: %s"
-
 msgid "Hardware IPsec ESP Offload (PE + 0x90500000)"
 msgstr "PE 硬件 IPsec ESP 卸载 (0x90500000)"
-
 msgid "Hardware SRv6 (End / H.Encaps / End.DX)"
 msgstr "PE 硬件 SRv6 分段路由 (End / 封装 / 解封)"
-
 msgid "Hardware zero-copy RX-to-TX inner loop (L3FE -> L3QM EPP_FIFO 4/5 -> PE0/PE1 -> DMA LSO VP) bypassing Cortex-A55 completely"
 msgstr "打通 L3FE -> L3QM EPP_FIFO 4/5 -> PE0/PE1 -> DMA LSO VP 硬件零拷贝内环，完全绕过 Cortex-A55"
-
 msgid "IPsec ESP SA"
 msgstr "IPsec ESP 安全联盟 (SA)"
-
-msgid "IPsec syntax: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
-msgstr "IPsec 语法: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 语法: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
-
 msgid "L3QM Direct-RX: %s"
 msgstr "L3QM 直通收包: %s"
-
 msgid "Monitor PE0/PE1 real-time clocks, L3QM Direct-RX rings, ATU[7] HW Crypto handover, DMA VP queues, and AQM counters with live core migration and clock gating."
 msgstr "监控 PE0 / PE1 实时主频、L3QM 直通收包环路、ATU[7] 密码引擎独占接管、DMA VP 队列及 AQM 计数，支持热迁移与空闲关钟。"
-
 msgid "Off"
 msgstr "关闭"
-
 msgid "PE Data-Plane & Direct-RX Parameters (1ns PTP Hardware Timer)"
 msgstr "PE 数据面与直通 RX 环路参数（1ns PTP 硬件定时）"
-
 msgid "PE%d HW Crypto AES-128-GCM KAT passed (rev 0x20200104)."
 msgstr "PE%d 硬件密码核 AES-128-GCM KAT 自检通过 (rev 0x20200104)。"
-
 msgid "Program PE IPsec ESP SA / SRv6 Policy"
 msgstr "下发 PE IPsec ESP SA / SRv6 策略"
-
 msgid "Ready · Recycled %s"
 msgstr "就绪 · 已回收 %s"
-
 msgid "SRv6 Policy"
 msgstr "SRv6 分段路由策略"
-
 msgid "Tip: Direct-RX LDPID 25 (0x19) re-injects packets cleanly into L3FE for hardware routing; use L3 CLS TCAM redirect (ldpid=pe0/pe1) to steer specific flows into PE0/PE1 zero-CPU rings."
 msgstr "提示：直通 RX 默认 LDPID 25 (0x19) 将报文无损回注至 L3FE 进行硬件路由；配合 L3 CLS TCAM 的 redirect ldpid=pe0/pe1 即可将指定流牵引至 PE0/PE1 零 CPU 环路。"
-
 msgid "Verify ATU[7] 0x90500000 HW Crypto DMA from PE%d using NIST AES-128-GCM KAT"
 msgstr "通过 PE%d 的 ATU[7] 窗口调用 0x90500000 硬件密码 DMA 执行 NIST AES-128-GCM 标准向量自检"
-
 msgid "Zero-CPU IPsec ESP (AES-GCM-16 / AES-CBC) via L3QM Direct-RX (LDPID 0x14/0x15), exclusive ATU[7] 0x90500000 Crypto DMA, and DMA LSO VP TX"
 msgstr "经 L3QM 直通收包 (LDPID 0x14/0x15) + ATU[7] 独占 0x90500000 硬件密码 DMA + DMA LSO VP 实现零 ARM 占用 IPsec ESP (AES-GCM-16 / AES-CBC)"
-
 msgid "Zero-CPU IPv6 Segment Routing (End SL-decrement, H.Encaps SRH push, End.DX decap) via L3QM Direct-RX and DMA LSO VP direct TX"
 msgstr "经 L3QM 直通收包与 DMA LSO VP 硬件直发实现零 CPU 占用 IPv6 分段路由（End 指针递减、H.Encaps 压入 SRH、End.DX 解封装）"
-
-
 msgid "%d / %d active"
 msgstr "已激活 %d / %d"
-
 msgid "%d peers · %d faults"
 msgstr "%d 终端 · %d 故障"
-
 msgid "Active Peers / Faults: %s / %s"
 msgstr "活跃终端 / 故障: %s / %s"
-
 msgid "Active WFO radios (PE0 handles Wi-Fi RX/uplink, PE1 handles Wi-Fi TX/downlink)"
 msgstr "已激活无线 WFO 射频数（PE0 负责上行收包，PE1 负责下行发包）"
-
 msgid "Air Captured: %s"
 msgstr "空口捕获帧: %s"
-
 msgid "Attached Radios: %d (%s)"
 msgstr "挂载射频: %d 个 (%s)"
-
 msgid "Busy %s"
 msgstr "忙等待 %s"
-
 msgid "Detached"
 msgstr "未挂载"
-
 msgid "Dual-PE Wi-Fi hardware offload is active (PE0 RX/uplink + PE1 TX/downlink A-MSDU, zero ARM forwarding overhead)."
 msgstr "双 PE 无线硬件卸载已激活（PE0 负责上行收包/解聚，PE1 负责下行发包/A-MSDU 聚合，零 ARM 参与转发）。"
-
 msgid "Fail %s"
 msgstr "失败 %s"
-
 msgid "HW MPDU / A-MSDU: %s / %s"
 msgstr "硬件 MPDU / A-MSDU: %s / %s"
-
 msgid "HW Uplink Fwd: %s"
 msgstr "硬件直推上行: %s"
-
 msgid "Interface / HW Path"
 msgstr "接口 / 硬件通道"
-
 msgid "Kernel WFO Ready"
 msgstr "内核 WFO 就绪"
-
 msgid "Locked by WFO"
 msgstr "WFO 独占锁定"
-
 msgid "Managed by kernel Wi-Fi WFO (pe-radio.bin)"
 msgstr "当前由内核 Wi-Fi WFO (pe-radio.bin) 独占管理"
-
 msgid "Monitor PE0/PE1 real-time clocks and kernel Dual-PE Wi-Fi Hardware Offload (WFO) telemetry across active radios."
 msgstr "实时监控 PE0 / PE1 核心主频与内核双 PE 无线硬件卸载（WFO）各射频运行遥测。"
-
 msgid "NI + UL Armed"
 msgstr "NI + 上行已武装"
-
 msgid "NI Busy / Faults: %s / %s"
 msgstr "NI 忙等待 / 故障: %s / %s"
-
 msgid "NI Sent / Reclaimed: %s / %s"
 msgstr "NI 发包 / 回收: %s / %s"
-
 msgid "PE0 Uplink WFO"
 msgstr "PE0 上行卸载"
-
 msgid "PE0/PE1 are actively managed by kernel Wi-Fi WFO (pe-radio.bin)"
 msgstr "PE0/PE1 正由内核 Wi-Fi WFO (pe-radio.bin) 独占运行"
-
-msgid "PE0/PE1 are exclusively managed by the kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO) engine. Wired data-plane offload modes and clock-gating controls are automatically locked to protect active wireless links."
-msgstr "当前 PE0/PE1 已由内核 rtw89 + pe-radio.bin 无线硬件卸载（WFO）引擎独占接管；为避免中断无线链路，有线数据面卸载与关钟按钮已自动互斥锁定。"
-
 msgid "PE1 Downlink WFO"
 msgstr "PE1 下行卸载"
-
 msgid "PE Kernel WFO Telemetry (Live Snapshot)"
 msgstr "PE 内核 WFO 实时遥测快照"
-
 msgid "Partial"
 msgstr "部分就绪"
-
 msgid "Peers / Faults"
 msgstr "终端 / 故障"
-
 msgid "Radio / Driver"
 msgstr "射频 / 驱动"
-
 msgid "TX Drops / Failures: %s / %s"
 msgstr "发包丢弃 / 失败: %s / %s"
-
 msgid "Uplink A-MSDU: %s"
 msgstr "上行 A-MSDU 解聚: %s"
-
 msgid "WFO Active"
 msgstr "WFO 运行中"
-
 msgid "WFO Exclusive"
 msgstr "WFO 独占"
-
 msgid "WFO Firmware:"
 msgstr "WFO 固件:"
-
 msgid "WFO Running"
 msgstr "WFO 运行中"
-
 msgid "Wi-Fi Hardware Offload Radios (Dual-PE WFO)"
 msgstr "Wi-Fi 硬件卸载射频状态（双 PE WFO）"
-
 msgid "Wi-Fi RX / Uplink WFO (802.11 → NI VP)"
 msgstr "Wi-Fi 上行 RX WFO (802.11 → NI VP)"
-
 msgid "Wi-Fi TX / Downlink WFO (NI EPP → A-MSDU)"
 msgstr "Wi-Fi 下行 TX WFO (NI EPP → A-MSDU)"
-
 msgid "Wireless WFO active (%s) · %s"
 msgstr "无线 WFO 运行中 (%s) · %s"
-
 msgid "Wireless ready (%s) · WFO firmware installed (%s)"
 msgstr "无线就绪 (%s) · 已装 WFO 固件 (%s)"
-
 msgid "frames"
 msgstr "帧"
-
 msgid "Busy / Window: %s"
 msgstr "忙时 / 采样窗: %s"
-
 msgid "Confirm System Reboot"
 msgstr "确认重启路由器"
-
 msgid "Reboot now so PE0/PE1 switch to \"%s\" on boot? Network and wireless connections will briefly drop during reboot."
 msgstr "确定立即重启路由器，并在开机时将 PE0/PE1 切换为「%s」吗？重启期间有线与无线网络将短暂中断。"
-
 msgid "Cancel"
 msgstr "取消"
-
 msgid "Rebooting…"
 msgstr "正在重启…"
-
 msgid "Waiting for device..."
 msgstr "正在等待设备重新上线…"
-
 msgid "Reboot failed: %s"
 msgstr "重启命令执行失败: %s"
-
 msgid "Reboot Now"
 msgstr "立即重启"
-
 msgid "Wireless (%s) · WFO disabled (Host CPU Wi-Fi active)"
 msgstr "检测到无线 (%s) · WFO 已停用（Wi-Fi 走主控 CPU）"
-
 msgid "WFO Disabled"
 msgstr "WFO 已停用"
-
 msgid "rtl9617c-wfo is disabled in /etc/modules.conf so PE0/PE1 can run general data-plane offloads; select \"Hardware Wi-Fi Offload (WFO)\" below to re-enable after reboot."
 msgstr "当前已在 /etc/modules.conf 禁用 rtl9617c-wfo，PE0/PE1 可直接用于通用数据面卸载；如需恢复 Wi-Fi 硬卸载，请在下方选择「Wi-Fi 硬件卸载 (WFO)」并重启。"
-
 msgid "Runtime clock-gating cannot stop active WFO; select \"Power Saving (All Off)\" below to apply after reboot"
 msgstr "运行中的无线 WFO 无法直接在线关钟；请在下方选择「节能关闭（全部停用）」并在重启后生效"
-
 msgid "Pending Reboot"
 msgstr "待重启"
-
 msgid "Reboot required to restore Wi-Fi Hardware Offload (WFO). Current mode \"%s\" stays active until reboot."
 msgstr "需重启以加载 rtl9617c-wfo 并恢复「Wi-Fi 硬件卸载」。重启前当前模式「%s」保持正常运行。"
-
 msgid "Reboot required: next boot will disable rtl9617c-wfo (Wi-Fi uses host ARM CPU) and release PE0/PE1 for \"%s\". Active WFO continues running until reboot."
 msgstr "需重启生效：下次启动将禁用 rtl9617c-wfo（Wi-Fi 交由 ARM 主控 CPU 处理），并释放 PE0/PE1 切换为「%s」。重启前当前无线 WFO 保持运行。"
-
 msgid "Cancelled pending switch; keeping \"%s\" on boot."
 msgstr "已取消待生效的模式切换，重启仍保持「%s」。"
-
 msgid "Cancel Switch"
 msgstr "取消切换"
-
 msgid "Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot"
 msgstr "在重启后禁用 rtl9617c-wfo 并将 PE0/PE1 切换为节能关闭状态"
-
 msgid "Disable all PE wired offloads and clock-gate PE0/PE1"
 msgstr "停用所有 PE 有线数据面卸载并对 PE0/PE1 关钟节能"
-
 msgid "Saved! PE0/PE1 will release WFO and power off after reboot."
 msgstr "已保存配置！PE0/PE1 将在重启后释放 WFO 并进入节能关闭状态。"
-
 msgid "Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)"
 msgstr "重启后禁用 rtl9617c-wfo 并释放 PE0/PE1 用于 FQ-CoDel / IPsec / SRv6 / 组播 / Direct-RX（Wi-Fi 改由 ARM 主控 CPU 处理）"
-
 msgid "Assign PE0/PE1 to general wired data-plane offload mode"
 msgstr "将 PE0/PE1 切换为通用有线数据面卸载模式"
-
 msgid "Saved! PE0/PE1 will switch to General Data-Plane Offload after reboot."
 msgstr "已保存配置！PE0/PE1 将在重启后释放 WFO 并切换为「通用数据面卸载」模式。"
-
 msgid "Wi-Fi hardware offload (WFO) is active"
 msgstr "当前正在运行 Wi-Fi 硬件卸载 (WFO)"
-
 msgid "Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload"
 msgstr "下次启动恢复加载 rtl9617c-wfo 并重新启用双 PE 无线硬件卸载"
-
 msgid "Saved! Wi-Fi Hardware Offload (WFO) will take effect after reboot."
 msgstr "已保存配置！将在重启后恢复启用 Wi-Fi 硬件卸载 (WFO)。"
-
 msgid "Wi-Fi hardware offload mode kept active on boot."
 msgstr "已取消模式变更，保持开机启用 Wi-Fi 硬件卸载 (WFO)。"
-
 msgid "PE0/PE1 are currently owned by kernel rtw89 + pe-radio.bin Wi-Fi Hardware Offload (WFO), so live wired feature toggles and clock-gating controls are locked. You can select \"General Data-Plane Offload (Shared)\" or \"Power Saving (All Off)\" above to disable rtl9617c-wfo and switch PE0/PE1 after reboot."
 msgstr "当前 PE0/PE1 正由内核 rtw89 + pe-radio.bin 无线硬件卸载（WFO）独占接管，在线特性开关与关钟控制已锁定；您可以在上方点击「通用数据面卸载（共享）」或「节能关闭（全部停用）」，系统将在禁用 rtl9617c-wfo 并重启后释放 PE0/PE1 给通用卸载使用。"
-
 msgid "In \"General Data-Plane Offload\" mode, multiple wired offload features share the same bare-metal firmware without exclusive conflict (even on wireless models once WFO is disabled via reboot). When a PE core has no active features, it is automatically reset and clock-gated (PD_OFFLOAD) to reduce power consumption and heat."
 msgstr "在「通用数据面卸载」模式下，多个有线卸载特性共用同一份裸机固件而无需互斥停用（无线机型在重启停用 WFO 后同样可用）。当某一核心未分配任何开启的特性时，将自动复位并关断时钟（PD_OFFLOAD）以降低功耗与发热。"
-
 msgid "failed to update /etc/modules.conf"
 msgstr "写入 /etc/modules.conf 失败"
-
 msgid "WFO firmware or driver not installed"
 msgstr "未安装 WFO 固件或内核驱动"
+msgid "IPsec syntax: add <idx> <enc|dec> gcm <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"
+msgstr "IPsec 语法：add <idx> <enc|dec> gcm <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 语法：add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]"

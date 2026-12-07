@@ -144,15 +144,32 @@ function meterClass(permille) {
 return view.extend({
 	activeLogCore: 0,
 	busyAction: false,
+	wfoLocked: false,
+	paramBuilt: false,
 
 	load: function() {
+		var self = this;
 		ensureCss();
-		return Promise.all([
-			callStatus().catch(function() { return null; }),
-			callGetLog(0).catch(function() { return { log: '' }; }),
-			callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }),
-			callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; })
-		]);
+		return callStatus().catch(function() { return null; }).then(function(st) {
+			var wifi = (st && st.wireless) || {};
+			var wfoLocked = !!(st && (st.wfo_locked || wifi.wfo_kernel_managed));
+			self.wfoLocked = wfoLocked;
+			var reqs = [
+				callGetLog(0).catch(function() { return { log: '' }; })
+			];
+			if (st && !wfoLocked) {
+				reqs.push(callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }));
+				reqs.push(callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }));
+			}
+			return Promise.all(reqs).then(function(rest) {
+				return [
+					st,
+					rest[0],
+					rest[1] || { ipsec_sas: [], srv6_rules: [] },
+					rest[2] || { ipsec_sas: [], srv6_rules: [] }
+				];
+			});
+		});
 	},
 
 	runAction: function(promise, okMsg) {
@@ -207,14 +224,31 @@ return view.extend({
 
 	refreshNow: function() {
 		var self = this;
-		return Promise.all([
+		var skipRules = !!self.wfoLocked;
+		var reqs = [
 			callStatus().catch(function() { return null; }),
-			callGetLog(self.activeLogCore).catch(function() { return { log: '' }; }),
-			callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }),
-			callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; })
-		]).then(function(res) {
-			if (self.rootNode && res[0])
-				self.renderDashboard(res[0], res[1] ? res[1].log : '', [ res[2] || {}, res[3] || {} ]);
+			callGetLog(self.activeLogCore).catch(function() { return { log: '' }; })
+		];
+		if (!skipRules) {
+			reqs.push(callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }));
+			reqs.push(callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }));
+		}
+		return Promise.all(reqs).then(function(res) {
+			var st = res[0];
+			if (!self.rootNode || !st)
+				return;
+			var wifi = st.wireless || {};
+			var nowLocked = !!(st.wfo_locked || wifi.wfo_kernel_managed);
+			self.wfoLocked = nowLocked;
+			if (!nowLocked && skipRules) {
+				return Promise.all([
+					callGetRules(0).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; }),
+					callGetRules(1).catch(function() { return { ipsec_sas: [], srv6_rules: [] }; })
+				]).then(function(r2) {
+					self.renderDashboard(st, res[1] ? res[1].log : '', [ r2[0] || {}, r2[1] || {} ]);
+				});
+			}
+			self.renderDashboard(st, res[1] ? res[1].log : '', [ res[2] || {}, res[3] || {} ]);
 		});
 	},
 
@@ -710,8 +744,14 @@ return view.extend({
 			E('pre', { 'class': 'rp-log rp-mono' }, logText && logText.length ? logText : _('(No log output from this core yet)'))
 		]);
 
-		if (self.paramNode)
+		self.wfoLocked = wfoLocked;
+		if (self.paramNode) {
+			if (!self.paramBuilt) {
+				dom.content(self.paramNode, self.buildParamCard(st));
+				self.paramBuilt = true;
+			}
 			self.paramNode.style.display = wfoLocked ? 'none' : '';
+		}
 
 		dom.content(self.dynNode || self.rootNode, [
 			E('div', { 'class': 'rp-header' }, [
@@ -773,6 +813,10 @@ return view.extend({
 			'type': 'text',
 			'class': 'cbi-input-text',
 			'style': 'flex:1;min-width:260px',
+			'autocomplete': 'off',
+			'autocorrect': 'off',
+			'autocapitalize': 'off',
+			'spellcheck': 'false',
 			'placeholder': 'add 0 enc gcm 12345678 10.0.0.1 10.0.0.2 25 00112233445566778899aabbccddeeff aabbccdd'
 		});
 
@@ -837,7 +881,7 @@ return view.extend({
 					selRuleCore, selRuleType, inpRuleCmd
 				]),
 				E('div', { 'class': 'rp-note', 'style': 'margin-top:8px' },
-					_('IPsec syntax: add <idx> <enc|dec> <gcm|cbc> <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]'))
+					_('IPsec syntax: add <idx> <enc|dec> gcm <spi_hex> <src_v4> <dst_v4> <ldpid> <key_hex> [salt_hex] [dmac] [smac] · SRv6 syntax: add <idx> <end|encap|decap> <dst_v6>/<plen> <ldpid> [src_v6] [sid0] [sid1]'))
 			])
 		]);
 	},
@@ -849,11 +893,13 @@ return view.extend({
 		var rulesByCore = [ (data && data[2]) || {}, (data && data[3]) || {} ];
 
 		self.dynNode = E('div');
-		self.paramNode = st ? self.buildParamCard(st) : E('div');
+		self.paramNode = E('div');
+		self.paramBuilt = false;
 		self.rootNode = E('div', { 'class': 'rtlpe' }, [ self.dynNode, self.paramNode ]);
 		if (st) {
 			self.renderDashboard(st, logText, rulesByCore);
 		} else {
+			self.paramNode.style.display = 'none';
 			dom.content(self.dynNode, E('div', { 'class': 'rp-card' }, [
 				E('h3', {}, _('Unable to connect to luci.rtl9617c-pe service')),
 				E('p', { 'class': 'rp-note' }, _('Please ensure rtl9617c-pe-offload is installed and restart rpcd.'))

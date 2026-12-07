@@ -4,15 +4,13 @@
 		"read": {
 			"ubus": {
 				"luci.rtl9617c-pe": [ "status", "get_log", "get_rules" ]
-			},
-			"uci": [ "rtl9617c_pe" ]
+			}
 		},
 		"write": {
 			"ubus": {
 				"luci.rtl9617c-pe": [ "set_mode", "set_feature", "set_params", "disable_feature", "disable_all", "selftest", "ipsec_sa", "srv6_rule" ],
 				"system": [ "reboot" ]
-			},
-			"uci": [ "rtl9617c_pe" ]
+			}
 		}
 	}
 }
