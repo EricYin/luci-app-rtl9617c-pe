@@ -13,30 +13,35 @@ var callStatus = rpc.declare({
 var callSetMode = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'set_mode',
-	params: [ 'mode' ]
+	params: [ 'mode' ],
+	reject: true
 });
 
 var callSetFeature = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'set_feature',
-	params: [ 'id', 'enabled', 'pe' ]
+	params: [ 'id', 'enabled', 'pe' ],
+	reject: true
 });
 
 var callSetParams = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'set_params',
-	params: [ 'fq_rate_kbps', 'fq_target_us', 'fq_ecn', 'mcast_rate_kbps', 'direct_rx_ldpid' ]
+	params: [ 'fq_rate_kbps', 'fq_target_us', 'fq_ecn', 'mcast_rate_kbps', 'direct_rx_ldpid' ],
+	reject: true
 });
 
 var callDisableAll = rpc.declare({
 	object: 'luci.rtl9617c-pe',
-	method: 'disable_all'
+	method: 'disable_all',
+	reject: true
 });
 
 var callSelftest = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'selftest',
-	params: [ 'core', 'iter', 'mode' ]
+	params: [ 'core', 'iter', 'mode' ],
+	reject: true
 });
 
 var callGetRules = rpc.declare({
@@ -48,13 +53,15 @@ var callGetRules = rpc.declare({
 var callIpsecSa = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'ipsec_sa',
-	params: [ 'core', 'cmd' ]
+	params: [ 'core', 'cmd' ],
+	reject: true
 });
 
 var callSrv6Rule = rpc.declare({
 	object: 'luci.rtl9617c-pe',
 	method: 'srv6_rule',
-	params: [ 'core', 'cmd' ]
+	params: [ 'core', 'cmd' ],
+	reject: true
 });
 
 var callGetLog = rpc.declare({
@@ -66,7 +73,7 @@ var callGetLog = rpc.declare({
 var callReboot = rpc.declare({
 	object: 'system',
 	method: 'reboot',
-	raise: true
+	reject: true
 });
 
 function ensureCss() {
@@ -254,6 +261,7 @@ return view.extend({
 
 	renderDashboard: function(st, logText, rulesByCore) {
 		var self = this;
+		var canWrite = L.hasViewPermission();
 		var wifi = st.wireless || {};
 		var cores = st.cores || [];
 		var features = st.features || [];
@@ -356,11 +364,13 @@ return view.extend({
 				E('button', {
 					'type': 'button',
 					'class': 'cbi-button cbi-button-apply rp-btn-sm',
+					'disabled': canWrite ? null : 'disabled',
 					'click': function() { self.confirmReboot(pendingLabel); }
 				}, _('Reboot Now')),
 				E('button', {
 					'type': 'button',
 					'class': 'cbi-button cbi-button-neutral rp-btn-sm',
+					'disabled': canWrite ? null : 'disabled',
 					'click': function() {
 						self.runAction(
 							callSetMode(st.mode),
@@ -376,7 +386,7 @@ return view.extend({
 				E('h3', _('PE Role Mode & One-Click Release')),
 				E('button', {
 					'class': 'cbi-button cbi-button-remove',
-					'disabled': (wfoLocked || (!anyRunning && activeFeatures.length === 0)) ? 'disabled' : null,
+					'disabled': (!canWrite || wfoLocked || (!anyRunning && activeFeatures.length === 0)) ? 'disabled' : null,
 					'title': disableAllTip,
 					'click': function() {
 						self.runAction(callDisableAll(), _('All PE offload features disabled; PE0/PE1 have been reset and clock-gated.'));
@@ -386,7 +396,7 @@ return view.extend({
 			E('div', { 'class': 'rp-mode-bar' }, [
 				E('button', {
 					'class': 'rp-mode-btn' + (st.mode === 'off' ? ' is-active' : '') + (pendingMode === 'off' ? ' is-pending' : ''),
-					'disabled': (!wfoLocked && !st.driver_loaded) ? 'disabled' : null,
+					'disabled': (!canWrite || (!wfoLocked && !st.driver_loaded)) ? 'disabled' : null,
 					'title': wfoLocked
 						? _('Blacklist rtl9617c-wfo and switch PE0/PE1 to power-saving off mode after reboot')
 						: _('Disable all PE wired offloads and clock-gate PE0/PE1'),
@@ -400,7 +410,7 @@ return view.extend({
 				}, pendingMode === 'off' ? _('Power Saving (All Off)') + ' · ' + _('Pending Reboot') : _('Power Saving (All Off)')),
 				E('button', {
 					'class': 'rp-mode-btn' + (st.mode === 'offload' ? ' is-active' : '') + (pendingMode === 'offload' ? ' is-pending' : ''),
-					'disabled': (!wfoLocked && !st.driver_loaded) ? 'disabled' : null,
+					'disabled': (!canWrite || (!wfoLocked && !st.driver_loaded)) ? 'disabled' : null,
 					'title': wfoLocked
 						? _('Disable rtl9617c-wfo after reboot so PE0/PE1 can run FQ-CoDel / IPsec / SRv6 / Multicast / Direct-RX (Wi-Fi uses host ARM CPU)')
 						: _('Assign PE0/PE1 to general wired data-plane offload mode'),
@@ -414,7 +424,7 @@ return view.extend({
 				}, pendingMode === 'offload' ? _('General Data-Plane Offload (Shared)') + ' · ' + _('Pending Reboot') : _('General Data-Plane Offload (Shared)')),
 				E('button', {
 					'class': 'rp-mode-btn' + (st.mode === 'wifi_wfo' ? ' is-active' : '') + (pendingMode === 'wifi_wfo' ? ' is-pending' : ''),
-					'disabled': wifi.wfo_available ? null : 'disabled',
+					'disabled': (!canWrite || !wifi.wfo_available) ? 'disabled' : null,
 					'title': wifi.wfo_available
 						? (wfoLocked ? _('Wi-Fi hardware offload (WFO) is active') : _('Enable rtl9617c-wfo on next boot to restore Dual-PE Wi-Fi hardware offload'))
 						: wifiText,
@@ -515,7 +525,7 @@ return view.extend({
 						stBadge,
 						E('button', {
 							'class': 'cbi-button cbi-button-action rp-btn-sm',
-							'disabled': isRun ? null : 'disabled',
+							'disabled': (canWrite && isRun) ? null : 'disabled',
 							'title': _('Run 8000 rounds of FNV-1a verification on PE%d to test real compute throughput and utilization reporting').format(c.core),
 							'click': function() {
 								self.runAction(
@@ -526,7 +536,7 @@ return view.extend({
 						}, _('Self-Test')),
 						E('button', {
 							'class': 'cbi-button cbi-button-neutral rp-btn-sm',
-							'disabled': isRun ? null : 'disabled',
+							'disabled': (canWrite && isRun) ? null : 'disabled',
 							'title': _('Verify ATU[7] 0x90500000 HW Crypto DMA from PE%d using NIST AES-128-GCM KAT').format(c.core),
 							'click': function() {
 								self.runAction(
@@ -613,7 +623,7 @@ return view.extend({
 			var fName = _(f.name);
 			var sel = E('select', {
 				'class': 'rp-sel',
-				'disabled': wfoLocked ? 'disabled' : null,
+				'disabled': (!canWrite || wfoLocked) ? 'disabled' : null,
 				'change': function(ev) {
 					var newPe = parseInt(ev.target.value, 10);
 					self.runAction(
@@ -659,7 +669,7 @@ return view.extend({
 				E('td', {}, f.enabled
 					? E('button', {
 						'class': 'cbi-button cbi-button-remove rp-btn-sm',
-						'disabled': wfoLocked ? 'disabled' : null,
+						'disabled': (!canWrite || wfoLocked) ? 'disabled' : null,
 						'click': function() {
 							self.runAction(
 								callSetFeature(f.id, false, f.pe),
@@ -669,7 +679,7 @@ return view.extend({
 					}, _('Disable'))
 					: E('button', {
 						'class': 'cbi-button cbi-button-positive rp-btn-sm',
-						'disabled': (wfoLocked || !st.driver_loaded) ? 'disabled' : null,
+						'disabled': (!canWrite || wfoLocked || !st.driver_loaded) ? 'disabled' : null,
 						'title': wfoLocked ? wfoLockTip : null,
 						'click': function() {
 							self.runAction(
@@ -827,6 +837,7 @@ return view.extend({
 					E('button', {
 						'type': 'button',
 						'class': 'cbi-button cbi-button-apply',
+						'disabled': L.hasViewPermission() ? null : 'disabled',
 						'click': function() {
 							var rq = parseInt(inpFqRate.value, 10) || 0;
 							var tq = parseInt(inpFqTarget.value, 10) || 5000;
@@ -858,6 +869,7 @@ return view.extend({
 						E('button', {
 							'type': 'button',
 							'class': 'cbi-button cbi-button-apply rp-btn-sm',
+							'disabled': L.hasViewPermission() ? null : 'disabled',
 							'click': function() {
 								var core = parseInt(selRuleCore.value, 10) || 0;
 								var cmd = (inpRuleCmd.value || '').trim();
@@ -869,6 +881,7 @@ return view.extend({
 						E('button', {
 							'type': 'button',
 							'class': 'cbi-button cbi-button-remove rp-btn-sm',
+							'disabled': L.hasViewPermission() ? null : 'disabled',
 							'click': function() {
 								var core = parseInt(selRuleCore.value, 10) || 0;
 								var fn = selRuleType.value === 'srv6' ? callSrv6Rule : callIpsecSa;
