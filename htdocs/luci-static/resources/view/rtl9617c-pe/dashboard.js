@@ -75,7 +75,7 @@ function ensureCss() {
 	var link = document.createElement('link');
 	link.id = 'rtl9617c-pe-css';
 	link.rel = 'stylesheet';
-	link.href = L.resource('rtl9617c-pe/pe.css') + '?v=20261201a';
+	link.href = L.resource('rtl9617c-pe/pe.css') + '?v=20261208a';
 	document.head.appendChild(link);
 }
 
